@@ -1,0 +1,129 @@
+{
+  "commit": "f71bc8f66e6b6f488c9c8e044007b09cb9405ed7",
+  "version": "0.1.0.dev0",
+  "commitDate": "2026-12-27",
+  "copiedOn": "2026-12-28",
+  "origin": "https://github.com/humbertogn-coder/mofsift",
+  "pages": [
+    {
+      "slug": "install",
+      "source": "docs/install.md",
+      "onGithub": true
+    },
+    {
+      "slug": "python",
+      "source": "docs/python.md",
+      "onGithub": true
+    },
+    {
+      "slug": "cli",
+      "source": "docs/cli.md",
+      "onGithub": false
+    },
+    {
+      "slug": "tutorial",
+      "source": "docs/tutorial.md",
+      "onGithub": true
+    },
+    {
+      "slug": "running",
+      "source": "docs/running.md",
+      "onGithub": true
+    },
+    {
+      "slug": "troubleshooting",
+      "source": "docs/troubleshooting.md",
+      "onGithub": true
+    },
+    {
+      "slug": "generate-and-qc",
+      "source": "docs/generate-and-qc.md",
+      "onGithub": true
+    },
+    {
+      "slug": "dimensionality",
+      "source": "docs/dimensionality.md",
+      "onGithub": true
+    },
+    {
+      "slug": "describe",
+      "source": "docs/describe.md",
+      "onGithub": true
+    },
+    {
+      "slug": "relax",
+      "source": "docs/relax.md",
+      "onGithub": true
+    },
+    {
+      "slug": "export",
+      "source": "docs/export.md",
+      "onGithub": true
+    },
+    {
+      "slug": "reproducibility",
+      "source": "docs/reproducibility.md",
+      "onGithub": true
+    },
+    {
+      "slug": "validation",
+      "source": "docs/validation.md",
+      "onGithub": false
+    },
+    {
+      "slug": "limitations",
+      "source": "docs/limitations.md",
+      "onGithub": true
+    },
+    {
+      "slug": "electronic-descriptors",
+      "source": "docs/electronic-descriptors.md",
+      "onGithub": true
+    },
+    {
+      "slug": "score",
+      "source": "docs/score.md",
+      "onGithub": true
+    },
+    {
+      "slug": "chemistry",
+      "source": "docs/chemistry.md",
+      "onGithub": true
+    },
+    {
+      "slug": "machine-learning",
+      "source": "docs/machine-learning.md",
+      "onGithub": true
+    },
+    {
+      "slug": "candidate-selection",
+      "source": "docs/candidate-selection.md",
+      "onGithub": true
+    },
+    {
+      "slug": "dft",
+      "source": "docs/dft.md",
+      "onGithub": true
+    },
+    {
+      "slug": "campaigns",
+      "source": "docs/campaigns.md",
+      "onGithub": true
+    },
+    {
+      "slug": "columns",
+      "source": "docs/columns.md",
+      "onGithub": true
+    },
+    {
+      "slug": "config",
+      "source": "docs/config.md",
+      "onGithub": true
+    },
+    {
+      "slug": "migration",
+      "source": "docs/migration.md",
+      "onGithub": true
+    }
+  ]
+}

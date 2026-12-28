@@ -1,0 +1,4 @@
+---
+const { level } = Astro.props as { level: string };
+---
+<a class={`level level-${level.toLowerCase().replace(/ /g, "-")}`} href="/docs/validation/#maturity-of-each-part">{level}</a>

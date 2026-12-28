@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import Code from "../../components/Code.astro";
+import config from "../../../site.config.json";
+import type { SiteConfig } from "../../lib/site.ts";
+const site = config as SiteConfig;
+const r = site.release;
+---
+<Base title="Versions" description="Versions of mofsift, compatibility and what changed.">
+  <h1>Versions</h1>
+  <div class="prose">
+    {r.version ? (
+      <>
+        <p>The current version is <strong>{r.version}</strong> ({r.date}).</p>
+        <ul>
+          <li><a href={r.githubReleaseUrl!}>Release notes and files on GitHub</a></li>
+          {r.pypiUrl && <li><a href={r.pypiUrl}>Package on PyPI</a></li>}
+          {r.versionDoi && <li>This version: <a href={`https://doi.org/${r.versionDoi}`}>{r.versionDoi}</a></li>}
+          {r.conceptDoi && <li>All versions: <a href={`https://doi.org/${r.conceptDoi}`}>{r.conceptDoi}</a></li>}
+        </ul>
+      </>
+    ) : (
+      <>
+        <p>
+          <strong>Nothing has been released yet.</strong> The development version is {site.developmentVersion}. There is no package on PyPI
+          and no DOI for mofsift.
+        </p>
+        <p>
+          Until then, use a commit and write it down with your results. The one on this site,
+          <a href={`${site.repository}/commit/${site.verifiedCommit}`}><code>{site.verifiedCommit.slice(0, 7)}</code></a>, passed the
+          tests on Linux, Windows and macOS on {site.verifiedOn}.
+        </p>
+        <Code code={"git rev-parse HEAD        # the commit you installed\nmofsift --version"} lang="bash" />
+      </>
+    )}
+    <h2 id="changes">What changed</h2>
+    <ul>
+      <li><a href={`${site.repository}/blob/main/CHANGELOG.md`}>Changelog</a>: every change, by topic.</li>
+      <li><a href={`${site.repository}/commits/main`}>History of the repository</a>.</li>
+      <li><a href="/docs/migration/">Coming from an earlier commit</a>: what a user must know.</li>
+    </ul>
+    <h2 id="compatibility">Compatibility</h2>
+    <ul>
+      <li>Python 3.11, 3.12 and 3.13.</li>
+      <li>The core on Linux, Windows and macOS. pyzeo and tblite have no Windows builds: use WSL or a cluster for pores and xTB.</li>
+      <li>Before version 1.0 a minor version may change the config, the columns or the exported bundle. The changelog will say so.</li>
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,59 @@
+---
+import { readFileSync } from "node:fs";
+import Base from "../../layouts/Base.astro";
+import Code from "../../components/Code.astro";
+import { demo } from "../../lib/demo.ts";
+import { show } from "../../lib/explorer.ts";
+import config from "../../../site.config.json";
+import { install, type SiteConfig } from "../../lib/site.ts";
+const file = (name: string) => readFileSync(`public/recipes/${name}`, "utf8");
+const extras = install(config as SiteConfig).extras;
+const first = demo.structures.find((s) => s.name === "zn4o_bdc")!;
+---
+<Base title="Examples" description="Recipes for mofsift that were run as they are written: checks, pores and xTB, relaxation, building blocks and the command line.">
+  <h1>Examples</h1>
+  <p class="prose">
+    Each recipe is a file that was run as it stands with mofsift {demo.versions.mofsift} on Linux. Download it, or copy it. All
+    of them use the four example structures that ship with mofsift; put your own folder in their place.
+  </p>
+
+  <h2 id="check">Check a folder of CIF files</h2>
+  <p class="prose">Needs the plain install. Works on Linux, macOS and Windows. <a href="/recipes/check_folder.py" download>check_folder.py</a></p>
+  <Code code={file("check_folder.py")} lang="python" />
+  <p class="prose">It prints the name and the reason of every structure that fails, and writes the others to <code>results/</code>.</p>
+
+  <h2 id="yaml">The same from the command line</h2>
+  <p class="prose">Needs the plain install, and a folder <code>cifs/</code>. <a href="/recipes/screening.yaml" download>screening.yaml</a></p>
+  <Code code={file("screening.yaml")} lang="yaml" />
+  <Code code={"mofsift run screening.yaml\nmofsift validate export/my_structures"} lang="bash" />
+
+  <h2 id="pores">Pores and xTB, after a relaxation</h2>
+  <p class="prose">
+    Needs Linux, macOS or WSL and the extras <code>relax</code>, <code>zeo</code> and <code>xtb</code>; PyTorch takes several
+    GB. Run on Linux only so far. The three intact structures took about three minutes on two CPU cores.
+    <a href="/recipes/relax_and_describe.py" download>relax_and_describe.py</a>
+  </p>
+  <Code code={extras} lang="bash" />
+  <Code code={file("relax_and_describe.py")} lang="python" />
+  <p class="prose">
+    For <code>zn4o_bdc</code> the largest cavity goes from {show(first.geometries.as_given.values.lcd, 2)} Å as given to
+    {" "}{show(first.geometries.relaxed!.values.lcd, 2)} Å after the relaxation. The column <code>descriptor_structure</code> says
+    which geometry a number belongs to. Leave a tool out with <code>on_missing="skip"</code>: its columns stay empty.
+  </p>
+
+  <h2 id="blocks">Structures from building blocks</h2>
+  <p class="prose">Needs the extra <code>generate</code> (PORMAKE). Run on Linux only so far. <a href="/recipes/from_blocks.py" download>from_blocks.py</a></p>
+  <Code code={file("from_blocks.py")} lang="python" />
+  <p class="prose">
+    <code>pcu</code> is a net with six-connected vertices, <code>N16</code> the Zn<sub>4</sub>O node and <code>E14</code> the BDC
+    linker in the library of PORMAKE. The second linker is given as SMILES. A node that does not fit the net is reported and not
+    built. <a href="/docs/generate-and-qc/">More on blocks and linkers</a>.
+  </p>
+
+  <h2 id="more">Longer ones</h2>
+  <ul class="prose">
+    <li><a href="/docs/tutorial/">Tutorial</a>: nine candidates from the config to the bundle, with every output shown.</li>
+    <li><a href="/docs/running/">A Slurm cluster</a>: the commands for a job array. Written for one cluster and not yet run there by us.</li>
+    <li><a href="/docs/machine-learning/">Train a model on your own table</a> (experimental; the example uses synthetic data).</li>
+  </ul>
+</Base>

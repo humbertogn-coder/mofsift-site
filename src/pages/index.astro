@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Code from "../components/Code.astro";
+import Install from "../components/Install.astro";
+import { demo } from "../lib/demo.ts";
+import { show } from "../lib/explorer.ts";
+import picture from "../assets/zn4o_bdc.png";
+import config from "../../site.config.json";
+
+const shown = demo.structures.find((s) => s.name === "zn4o_bdc")!;
+const failed = demo.structures.find((s) => !s.selected)!;
+const stages = [
+  ["generate", "Assemble structures from building blocks, or read your CIF files.", "generate-and-qc"],
+  ["qc", "Check distances, bonds, valence, and that the network is a framework.", "generate-and-qc"],
+  ["describe", "Composition, pores and xTB levels. Relax first if you ask for it.", "describe"],
+  ["score", "Precedents and size of the linker. Indicators, never a probability.", "score"],
+  ["filter", "Mark the rows that meet your conditions. No row is deleted.", "export"],
+  ["export", "Table, CIF files and a manifest with settings and versions.", "export"],
+];
+---
+<Base title="mofsift" description="Start with CIF files or building blocks. Check structures, calculate descriptors and see why each metal–organic framework was selected or excluded.">
+  <section class="hero">
+    <div>
+      <h1>Screen metal–organic frameworks with Python.</h1>
+      <p class="lead">
+        Start with CIF files or building blocks. Check structures, calculate descriptors and see why each candidate was
+        selected or excluded.
+      </p>
+      <div class="actions">
+        <a class="button" href="/start/">Get started</a>
+        <a class="button quiet" href="/explorer/">Explore sample MOFs</a>
+        <a class="button quiet" href={config.repository}>See the code</a>
+      </div>
+    </div>
+    <figure>
+      <Image src={picture} alt="Model of one cell of a cubic framework: eight zinc oxide nodes at the corners of the cell, joined by benzene rings along its edges, around one large pore." widths={[480, 760, 1040]} sizes="(max-width: 60rem) 92vw, 36rem" loading="eager" />
+      <figcaption>
+        <code>{shown.name}</code>, one of the four structures that ship with mofsift: Zn<sub>4</sub>O nodes joined by
+        benzene-1,4-dicarboxylate, {show(shown.checks.n_atoms)} atoms per cell. Assembled by a computer, not measured. Bonds are
+        inferred from distances. <a href="/explorer/">Turn it in 3D</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <h2 id="example">Four structures, one damaged on purpose</h2>
+  <div class="pair">
+    <Code code={demo.script} lang="python" name="The script" />
+    <Code code={`${demo.printed}\n${demo.summary}`} name="What it prints" copy={false} />
+  </div>
+  <p class="prose">
+    <code>{failed.name}</code> stays in the table with the reason it was left out. The export holds the other three. Code
+    and output come from the same run of mofsift {demo.versions.mofsift}; only the folder of the last path was shortened.
+  </p>
+
+  <h2 id="stages">What a run does</h2>
+  <ol class="stages">
+    {stages.map(([name, text, slug]) => (
+      <li><a href={`/docs/${slug}/`}>{name}</a><p>{text}</p></li>
+    ))}
+  </ol>
+
+  <h2 id="ways">Where to begin</h2>
+  <dl class="facts prose">
+    <dt><a href="/start/#own">Your own CIF files</a></dt>
+    <dd>One call checks a folder and says what is wrong with each file. Works with the plain install, on any system.</dd>
+    <dt><a href="/docs/python/#from-building-blocks">Building blocks</a></dt>
+    <dd>Choose a net, a node and linkers, also as SMILES. PORMAKE assembles them and mofsift checks the result.</dd>
+    <dt><a href="/docs/dft/">DFT calculations elsewhere</a></dt>
+    <dd>Write VASP inputs for the rows you chose and read the finished runs. Experimental; mofsift submits nothing.</dd>
+  </dl>
+
+  <h2 id="install">Install</h2>
+  <Install />
+  <p>Extras for pores, xTB and relaxation: <a href="/docs/install/">Installing mofsift</a>. How to refer to it: <a href="/cite/">Cite</a>.</p>
+</Base>

@@ -1,0 +1,251 @@
+{
+  "commit": "f71bc8f66e6b6f488c9c8e044007b09cb9405ed7",
+  "dataset": "Zenodo 10.5281/zenodo.25618593 (CC BY 4.0) and the tables of MOF_3D_Generator (CC BY 4.0)",
+  "method": "VASP 6.3.2, PBE-D3(BJ), 520 eV, no Hubbard U",
+  "population": {
+    "frameworks": 45,
+    "labels": 36,
+    "structural": 5,
+    "electronic": 3,
+    "walltime": 1,
+    "further_spin_runs": 25,
+    "labels_from_a_further_run": 13,
+    "evidence": "benchmarks/mof45/manifest.json"
+  },
+  "reading": {
+    "decisions": {
+      "agree": 45,
+      "disagree": 0,
+      "undetermined": 0
+    },
+    "labels": {
+      "compared": 36,
+      "agree": 36,
+      "not_checkable": 0
+    },
+    "exclusion_class": {
+      "compared": 9,
+      "agree": 8
+    },
+    "evidence": "docs/data/raw_outputs_mof45.json"
+  },
+  "relaxation": {
+    "definition": "mean absolute error against the DFT geometry of the same framework",
+    "model": "CHGNet 0.3.0 (chgnet 0.4.2), FIRE, 0.05 eV/angstrom, atoms and cell",
+    "rows": [
+      {
+        "name": "Cell volume",
+        "unit": "%",
+        "digits": 2,
+        "n": 36,
+        "nodes": 6,
+        "before": 6.828,
+        "after": 3.5497,
+        "change": -3.2784,
+        "interval_frameworks": [
+          -4.9134,
+          -1.6739
+        ],
+        "interval_nodes": [
+          -4.7767,
+          -0.4255
+        ],
+        "closer": 24
+      },
+      {
+        "name": "Displacement of the atoms (RMS)",
+        "unit": "Å",
+        "digits": 3,
+        "n": 36,
+        "nodes": 6,
+        "before": 0.437,
+        "after": 0.2798,
+        "change": -0.1572,
+        "interval_frameworks": [
+          -0.1858,
+          -0.1293
+        ],
+        "interval_nodes": [
+          -0.2099,
+          -0.1272
+        ],
+        "closer": 36
+      },
+      {
+        "name": "Bonds of the metal",
+        "unit": "Å",
+        "digits": 3,
+        "n": 36,
+        "nodes": 6,
+        "before": 0.0813,
+        "after": 0.0554,
+        "change": -0.0258,
+        "interval_frameworks": [
+          -0.0401,
+          -0.0146
+        ],
+        "interval_nodes": [
+          -0.0509,
+          -0.0102
+        ],
+        "closer": 31
+      },
+      {
+        "name": "Bonds of C, N and O",
+        "unit": "Å",
+        "digits": 3,
+        "n": 36,
+        "nodes": 6,
+        "before": 0.0632,
+        "after": 0.0058,
+        "change": -0.0574,
+        "interval_frameworks": [
+          -0.0688,
+          -0.0462
+        ],
+        "interval_nodes": [
+          -0.0641,
+          -0.0525
+        ],
+        "closer": 36
+      },
+      {
+        "name": "Largest cavity (LCD)",
+        "unit": "Å",
+        "digits": 2,
+        "n": 36,
+        "nodes": 6,
+        "before": 0.4561,
+        "after": 0.2321,
+        "change": -0.224,
+        "interval_frameworks": [
+          -0.3447,
+          -0.1192
+        ],
+        "interval_nodes": [
+          -0.3193,
+          -0.1215
+        ],
+        "closer": 31
+      },
+      {
+        "name": "Pore limit (PLD)",
+        "unit": "Å",
+        "digits": 2,
+        "n": 36,
+        "nodes": 6,
+        "before": 0.4809,
+        "after": 0.3246,
+        "change": -0.1564,
+        "interval_frameworks": [
+          -0.2605,
+          -0.0511
+        ],
+        "interval_nodes": [
+          -0.3053,
+          0.0421
+        ],
+        "closer": 27
+      }
+    ],
+    "by_node": [
+      {
+        "key": "pcu__Zn-N16",
+        "name": "Zn4O, pcu",
+        "n": 8,
+        "before": 5.9607,
+        "after": 0.7459
+      },
+      {
+        "key": "cds__Cu-N409",
+        "name": "Cu2 paddlewheel, cds",
+        "n": 7,
+        "before": 6.6095,
+        "after": 1.5606
+      },
+      {
+        "key": "cds__Fe-N355",
+        "name": "Fe2 paddlewheel, cds",
+        "n": 7,
+        "before": 6.8699,
+        "after": 2.0778
+      },
+      {
+        "key": "cds__Co-N317",
+        "name": "Co2 paddlewheel, cds",
+        "n": 8,
+        "before": 6.1437,
+        "after": 2.7331
+      },
+      {
+        "key": "bcu__Fe-N350",
+        "name": "Fe4 cluster, bcu",
+        "n": 2,
+        "before": 4.6673,
+        "after": 7.0027
+      },
+      {
+        "key": "bcu__Co-N35",
+        "name": "Co4 cluster, bcu",
+        "n": 4,
+        "before": 11.321,
+        "after": 15.1204
+      }
+    ],
+    "evidence": "docs/data/relaxation_value_mof45.json"
+  },
+  "collapses": {
+    "k": 0,
+    "n": 5,
+    "value": 0,
+    "ci_low": 0,
+    "ci_high": 0.5218,
+    "evidence": "docs/data/relaxation_value_mof45.json"
+  },
+  "xtb": {
+    "closed": {
+      "as_assembled": {
+        "n": 8,
+        "mae": 0.4661,
+        "spearman": 0.4762
+      },
+      "relaxed": {
+        "n": 8,
+        "mae": 0.1816,
+        "spearman": 0.881
+      },
+      "dft": {
+        "n": 8,
+        "mae": 0.119,
+        "spearman": 0.9286
+      }
+    },
+    "open": {
+      "as_assembled": {
+        "n": 28,
+        "mae": 0.5904,
+        "spearman": -0.1089
+      },
+      "relaxed": {
+        "n": 28,
+        "mae": 0.64,
+        "spearman": -0.0816
+      },
+      "dft": {
+        "n": 28,
+        "mae": 0.6744,
+        "spearman": -0.0914
+      }
+    },
+    "evidence": "docs/data/relaxation_value_mof45.json"
+  },
+  "selection": {
+    "chosen": 8,
+    "eligible": 26,
+    "limit_eV": 0.5,
+    "in_batch": 3,
+    "expected": 3.0769,
+    "probability": 0.6879,
+    "evidence": "docs/data/selection_retrospective_mof45.json"
+  }
+}

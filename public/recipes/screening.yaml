@@ -1,0 +1,12 @@
+project: my_structures
+workdir: work_cli
+generate:
+  source: cifs
+  cif_dir: cifs/          # a folder, searched recursively, or one CIF file
+describe:
+  geometry:
+    enabled: auto         # pores, when pyzeo is installed
+  xtb:
+    enabled: auto         # electronic levels, when tblite is installed
+filter:
+  - "qc_pass == True"

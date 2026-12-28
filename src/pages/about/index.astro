@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import config from "../../../site.config.json";
+---
+<Base title="About" description="What mofsift is for, who writes it, and where to ask.">
+  <h1>About mofsift</h1>
+  <div class="prose">
+    <p>
+      mofsift is an open-source Python library. It takes metal–organic frameworks from CIF files or building blocks, checks them,
+      calculates descriptors with established programs, and keeps a record of every step. Its purpose is to choose what
+      deserves an expensive calculation, and to show later why something was chosen.
+    </p>
+    <h2 id="scope">What it does not do</h2>
+    <ul>
+      <li>It does not tell whether a framework is stable or can be made.</li>
+      <li>It does not predict conductivity, and a band gap from xTB is a proxy.</li>
+      <li>It ships no trained model and no pseudopotentials, and it submits no job to a cluster.</li>
+    </ul>
+    <h2 id="people">Who writes it</h2>
+    <p>C. H. Guerrero Navarro, Maryam Ghotbi and Perla B. Balbuena, Texas A&amp;M University.</p>
+    <h2 id="study">Where it comes from</h2>
+    <p>
+      The general parts grew out of the code of a study on low-band-gap frameworks,
+      <a href="https://github.com/humbertogn-coder/MOF_3D_Generator">MOF_3D_Generator</a>. That study has its own code, data and
+      <a href="https://mof-discovery-studio.humbertogn.workers.dev">viewer</a>. mofsift holds none of its predictions or models; the
+      study serves as a <a href="/benchmarks/">benchmark</a>.
+    </p>
+    <h2 id="help">Questions, problems, contributions</h2>
+    <ul>
+      <li><a href="/docs/troubleshooting/">Common messages and what to do about them</a>.</li>
+      <li><a href={`${config.repository}/issues`}>Report a problem or ask a question</a> on GitHub. Say which commit you use, and add the output of <code>mofsift doctor</code>.</li>
+      <li><a href={`${config.repository}/blob/main/CONTRIBUTING.md`}>How to contribute</a>.</li>
+    </ul>
+    <h2 id="privacy">This site</h2>
+    <p>Static pages. No cookies, no counting of visitors, nothing loaded from other sites. What you type in a search or a filter stays in your browser.</p>
+  </div>
+</Base>

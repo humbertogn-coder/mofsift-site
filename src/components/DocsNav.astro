@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import { GROUPS } from "../../scripts/docs-pages.ts";
+const { current } = Astro.props as { current: string };
+const pages = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+const list = GROUPS.map((group) => ({ group, pages: pages.filter((p) => p.data.group === group) }));
+---
+<nav class="docs-nav" aria-label="Documentation">
+  <a href="/docs/" aria-current={current === "" ? "page" : undefined}>All pages and search</a>
+  {list.map(({ group, pages }) => (
+    <>
+      <h2>{group}</h2>
+      <ul>
+        {pages.map((p) => <li><a href={`/docs/${p.id}/`} aria-current={p.id === current ? "page" : undefined}>{p.data.title}</a></li>)}
+      </ul>
+    </>
+  ))}
+</nav>

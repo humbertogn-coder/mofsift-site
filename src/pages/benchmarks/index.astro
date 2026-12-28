@@ -1,0 +1,163 @@
+---
+import Base from "../../layouts/Base.astro";
+import data from "../../data/benchmarks.json";
+import config from "../../../site.config.json";
+
+const { population: p, reading, relaxation, collapses, xtb, selection } = data;
+const file = (path: string) => `${config.repository}/blob/main/${path}`;
+const minus = (text: string) => text.replace(/-/g, "−");
+const signed = (x: number, digits: number) => minus((x > 0 ? "+" : "") + x.toFixed(digits));
+const range = (r: number[] | null, digits: number) => (r ? `${signed(r[0], digits)} to ${signed(r[1], digits)}` : "");
+const crossesZero = (r: number[] | null) => r !== null && r[0] < 0 && r[1] > 0;
+// The chart: error of the volume for each node, before and after. Two dots on one line.
+const nodes = relaxation.by_node;
+const top = Math.ceil(Math.max(...nodes.flatMap((n) => [n.before, n.after])) / 4) * 4;
+const x = (v: number) => 190 + (v / top) * 470;
+const height = 44 + nodes.length * 34 + 30;
+const ticks = Array.from({ length: top / 4 + 1 }, (_, i) => i * 4);
+---
+<Base title="Benchmarks" description="What was measured with mofsift, on how many structures, and what the numbers do not show.">
+  <h1>Benchmarks</h1>
+  <div class="prose">
+    {!config.benchmarksReviewed && (
+      <p class="note warn" data-review="pending"><strong>Draft.</strong> The authors have not yet reviewed this page. The numbers come from the result files in the repository.</p>
+    )}
+    <p>
+      The comparisons rest on one study: {p.frameworks} hypothetical frameworks calculated with DFT ({data.method}). {p.labels} of them
+      gave an accepted band gap, with six kinds of metal node. {p.structural} lost their shape in the calculation,
+      {" "}{p.electronic} did not converge and {p.walltime} ran out of time. {p.further_spin_runs} more calculations tried other magnetic
+      starts of the same frameworks; they are not further materials.
+    </p>
+    <p><strong>Six nodes and one method are few.</strong> Read the numbers as a description of this set. They do not tell how mofsift behaves for other metals or nets.</p>
+  </div>
+
+  <h2 id="relax">Does relaxing first bring a structure closer to DFT?</h2>
+  <div class="prose">
+    <p>For Zn<sub>4</sub>O and the paddlewheel nodes, yes. For the two <code>bcu</code> clusters the cell volume gets worse.</p>
+  </div>
+  <figure class="bars">
+    <div class="scroll" tabindex="0" role="group" aria-label="Chart">
+    <svg viewBox={`0 0 700 ${height}`} role="img" aria-labelledby="chart-title chart-desc" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">
+      <title id="chart-title">Error of the cell volume by node, before and after a relaxation with CHGNet</title>
+      <desc id="chart-desc">{nodes.map((n) => `${n.name}: ${n.before.toFixed(1)} percent as assembled, ${n.after.toFixed(1)} after.`).join(" ")}</desc>
+      <circle cx="196" cy="14" r="6" fill="#c9720a" /><text x="208" y="19" fill="#16252a">as assembled</text>
+      <rect x="316" y="8" width="12" height="12" fill="#0080a0" /><text x="334" y="19" fill="#16252a">after CHGNet</text>
+      {ticks.map((t) => (<><line x1={x(t)} x2={x(t)} y1="36" y2={height - 28} stroke="#dde5e7" /><text x={x(t)} y={height - 8} text-anchor="middle" fill="#47585e">{t} %</text></>))}
+      {nodes.map((n, i) => {
+        const y = 54 + i * 34;
+        const worse = n.after > n.before;
+        return (
+          <g>
+            <text x="0" y={y + 5} fill="#16252a">{n.name} <tspan fill="#47585e">({n.n})</tspan></text>
+            <line x1={x(n.before)} x2={x(n.after)} y1={y} y2={y} stroke="#7d9096" stroke-width="2" />
+            <circle cx={x(n.before)} cy={y} r="6" fill="#c9720a" stroke="#fff" stroke-width="2"><title>{`${n.name}, as assembled: ${n.before.toFixed(2)} %`}</title></circle>
+            <rect x={x(n.after) - 6} y={y - 6} width="12" height="12" fill="#0080a0" stroke="#fff" stroke-width="2"><title>{`${n.name}, after CHGNet: ${n.after.toFixed(2)} %`}</title></rect>
+            <text x={x(n.after) + (worse ? 12 : -12)} y={y + 5} text-anchor={worse ? "start" : "end"} fill="#16252a">{n.after.toFixed(1)}</text>
+          </g>
+        );
+      })}
+    </svg>
+    </div>
+    <figcaption>Mean absolute error of the cell volume against DFT, in percent, with the number of frameworks. Nodes with two or four frameworks say little. The split by node was made after the results were seen.</figcaption>
+  </figure>
+  <details>
+    <summary>The same as a table</summary>
+    <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+      <table>
+        <thead><tr><th scope="col">Node</th><th scope="col">Frameworks</th><th scope="col">As assembled, %</th><th scope="col">After CHGNet, %</th></tr></thead>
+        <tbody>{nodes.map((n) => <tr><th scope="row">{n.name}</th><td>{n.n}</td><td>{n.before.toFixed(2)}</td><td>{n.after.toFixed(2)}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+    <table>
+      <caption class="visually-hidden">Error against the DFT geometry before and after the relaxation</caption>
+      <thead>
+        <tr><th scope="col">Error against DFT</th><th scope="col">As assembled</th><th scope="col">After CHGNet</th><th scope="col">Closer to DFT</th><th scope="col">Change, 95 % between nodes</th></tr>
+      </thead>
+      <tbody>
+        {relaxation.rows.map((r) => (
+          <tr>
+            <th scope="row">{r.name}, {r.unit}</th>
+            <td>{r.before.toFixed(r.digits)}</td>
+            <td>{r.after.toFixed(r.digits)}</td>
+            <td>{r.closer} of {r.n}</td>
+            <td>{signed(r.change, r.digits)} ({range(r.interval_nodes, r.digits)}){crossesZero(r.interval_nodes) && <><br /><strong>includes zero: no general improvement</strong></>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>
+      Each number is the {relaxation.definition}, over {relaxation.rows[0].n} frameworks. The interval resamples whole nodes, because
+      frameworks with the same node behave alike; with {relaxation.rows[0].nodes} nodes it is approximate. {relaxation.model}.
+    </p>
+    <p>
+      <strong>This comparison favours CHGNet.</strong> 34 of the 36 DFT relaxations started from a structure that CHGNet had relaxed, so
+      their end is not independent of it.
+    </p>
+    <p><a href={file(relaxation.evidence)}>Result file</a>, <a href={file("docs/relaxation-value.md")}>the whole analysis</a>.</p>
+  </div>
+
+  <h2 id="collapse">Does it foresee a framework that collapses in DFT?</h2>
+  <div class="prose">
+    <p>
+      <strong>No.</strong> CHGNet kept all {collapses.n} frameworks open that lost their shape in DFT; the flag{" "}
+      <code>relax_pass</code> marked {collapses.k} of {collapses.n}. With so few cases the true rate could still be up to
+      {" "}{Math.round(collapses.ci_high * 100)} % (exact 95 % interval). Do not use the relaxation to declare a framework stable, or to reject one.
+    </p>
+  </div>
+
+  <h2 id="xtb">Does the xTB gap follow the DFT gap?</h2>
+  <div class="prose">
+    <p>For the eight Zn<sub>4</sub>O frameworks, fairly well once the geometry is good. For frameworks with unpaired electrons, no: not even at the DFT geometry.</p>
+  </div>
+  <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+    <table>
+      <thead><tr><th scope="col">Frameworks</th><th scope="col">Geometry</th><th scope="col">Mean absolute error, eV</th><th scope="col">Rank correlation</th></tr></thead>
+      <tbody>
+        {([["Closed shell, one node", xtb.closed], ["Unpaired electrons, high spin", xtb.open]] as const).flatMap(([name, group]) =>
+          ([["as assembled", group.as_assembled], ["after CHGNet", group.relaxed], ["DFT", group.dft]] as const).map(([geometry, g]) => (
+            <tr><th scope="row">{name} ({g.n})</th><td>{geometry}</td><td>{g.mae.toFixed(2)}</td><td>{signed(g.spearman, 2).replace("+", "")}</td></tr>
+          )))}
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>
+      GFN1-xTB at the Gamma point. mofsift therefore puts the gap of closed-shell cells in a column of its own
+      (<code>xtb_gap_closed_shell</code>) and has no filter that selects open-shell frameworks by their xTB gap. A small gap is
+      not a conductivity. <a href="/docs/electronic-descriptors/">The columns explained</a>.
+    </p>
+  </div>
+
+  <h2 id="read">Does it read VASP calculations correctly?</h2>
+  <div class="prose">
+    <p>
+      From the raw files of the study alone, mofsift reached the decision of the study, to accept or not, for {reading.decisions.agree} of {p.frameworks} frameworks, and the
+      same gap for {reading.labels.agree} of {reading.labels.compared} labels. This was after one correction that these same data
+      led to, so it is a check and not an independent test. The reason of the exclusion agrees for {reading.exclusion_class.agree} of
+      {" "}{reading.exclusion_class.compared}: for a nickel framework the study gave the reason by hand. One version of VASP and one protocol.{" "}
+      <a href={file(reading.evidence)}>Result file</a>.
+    </p>
+  </div>
+
+  <h2 id="select">Does choosing by a model beat chance?</h2>
+  <div class="prose">
+    <p>
+      <strong>Not shown.</strong> The study chose {selection.chosen} of {selection.eligible} eligible frameworks with a model.
+      {" "}{selection.in_batch} of the {selection.chosen} had a gap below {selection.limit_eV} eV; {selection.expected.toFixed(2)} are expected from {selection.chosen} drawn at random.
+      Labels as published. mofsift can repeat that choice exactly, which says nothing about its value.
+    </p>
+  </div>
+
+  <h2 id="not">Not measured</h2>
+  <ul class="prose">
+    <li>Whether relaxing first saves DFT time. No framework was calculated from both starts under the same conditions.</li>
+    <li>MACE, other potentials than CHGNet, hybrid functionals, and any comparison of these frameworks with an experiment.</li>
+    <li>Whether a structure that passes the checks can be made.</li>
+  </ul>
+  <p class="prose">Data: {data.dataset}. Numbers of mofsift commit <code>{data.commit.slice(0, 7)}</code>. <a href="/docs/validation/">What is validated, and against what</a>.</p>
+</Base>

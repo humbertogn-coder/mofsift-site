@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import Code from "../../components/Code.astro";
+import config from "../../../site.config.json";
+import { STUDY_DOI, citation, type SiteConfig } from "../../lib/site.ts";
+const site = config as SiteConfig;
+const cite = citation(site);
+const others = [
+  ["Structures from building blocks", "PORMAKE", "https://github.com/Sangwon91/PORMAKE"],
+  ["Pore geometry", "Zeo++, used through pyzeo", "https://www.zeoplusplus.org"],
+  ["xTB", "the GFN-xTB method you chose, and tblite", "https://github.com/tblite/tblite"],
+  ["Relaxation", "CHGNet", "https://github.com/CederGroupHub/chgnet"],
+  ["Everywhere", "ASE, pymatgen and RDKit", ""],
+];
+---
+<Base title="Cite" description="How to cite mofsift: text, BibTeX, authors, licence and the programs behind it.">
+  <h1>Cite mofsift</h1>
+  <div class="prose">
+    {cite.provisional && (
+      <p class="note" data-citation="provisional">
+        mofsift has no DOI yet. Cite the repository with the commit you used. If it is not <code>{site.verifiedCommit.slice(0, 7)}</code>,
+        put yours in its place: <code>git rev-parse HEAD</code>.
+      </p>
+    )}
+    {site.release.conceptDoi && (
+      <p>To repeat a result, cite the version ({site.release.versionDoi}). To mention the project, cite all versions: <a href={`https://doi.org/${site.release.conceptDoi}`}>{site.release.conceptDoi}</a>.</p>
+    )}
+  </div>
+  <h2 id="text">Text</h2>
+  <Code code={cite.text} />
+  <h2 id="bibtex">BibTeX</h2>
+  <Code code={cite.bibtex} lang="bibtex" />
+  <div class="prose">
+    <p>The same in machine-readable form: <a href={`${site.repository}/blob/main/CITATION.cff`}>CITATION.cff</a>.</p>
+    <h2 id="programs">The programs behind the numbers</h2>
+    <p>mofsift calls programs that others wrote. Cite the ones you used; their pages say how.</p>
+    <ul>
+      {others.map(([what, name, link]) => <li>{what}: {link ? <a href={link}>{name}</a> : name}</li>)}
+    </ul>
+    <h2 id="study">The DFT data</h2>
+    <p>
+      The calculations behind the <a href="/benchmarks/">benchmarks</a> are a data set of their own:
+      <a href={`https://doi.org/${STUDY_DOI}`}>{STUDY_DOI}</a> (CC BY 4.0). This DOI is not that of mofsift.
+    </p>
+    <h2 id="licence">Licence and credits</h2>
+    <ul>
+      <li>mofsift: MIT licence, copyright of the authors above. <a href={`${site.repository}/blob/main/LICENSE`}>LICENSE</a></li>
+      <li>In the package: counts derived from the QMOF database (A. S. Rosen et al., CC BY 4.0), and code and weights of SCScore (C. W. Coley et al., MIT).</li>
+      <li>Example structures: assembled with PORMAKE for mofsift, MIT.</li>
+      <li>This site: 3Dmol.js (BSD 3-Clause) shows the structures; the typeface is IBM Plex (SIL Open Font License 1.1). <a href="/licences.txt">Full texts</a></li>
+    </ul>
+  </div>
+</Base>

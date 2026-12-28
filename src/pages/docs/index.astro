@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Level from "../../components/Level.astro";
+import source from "../../data/docs-source.json";
+import { GROUPS } from "../../../scripts/docs-pages.ts";
+const pages = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Documentation" description="The documentation of mofsift, with a search that runs in your browser.">
+  <h1>Documentation</h1>
+  <p class="prose">For mofsift {source.version}, commit <code>{source.commit.slice(0, 7)}</code> of {source.commitDate}. New here? <a href="/start/">Get started</a>.</p>
+  <form class="search" role="search" id="search" hidden>
+    <label for="q">Search the documentation</label>
+    <input id="q" name="q" type="search" autocomplete="off" aria-describedby="found" />
+    <p id="found" role="status"></p>
+    <ul class="results" id="results"></ul>
+  </form>
+  <noscript><p>The search needs JavaScript. All pages are listed below.</p></noscript>
+  <div class="index-list" id="all">
+    {GROUPS.map((group) => (
+      <section>
+        <h2>{group}</h2>
+        <ul>
+          {pages.filter((p) => p.data.group === group).map((p) => (
+            <li><a href={`/docs/${p.id}/`}>{p.data.title}</a>{" "}{p.data.maturity && p.data.maturity !== "Core" && <Level level={p.data.maturity} />}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <script src="../../lib/search-page.ts"></script>
+</Base>

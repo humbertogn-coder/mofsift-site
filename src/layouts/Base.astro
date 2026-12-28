@@ -1,0 +1,95 @@
+---
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "../styles/site.css";
+import Mark from "../components/Mark.astro";
+import config from "../../site.config.json";
+import { install, type SiteConfig } from "../lib/site.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  wide?: boolean;
+}
+const { title, description } = Astro.props;
+const site = config as SiteConfig;
+const how = install(site);
+const path = Astro.url.pathname;
+const nav = [
+  ["Start", "/start/"],
+  ["Docs", "/docs/"],
+  ["Examples", "/examples/"],
+  ["Explorer", "/explorer/"],
+  ["Benchmarks", "/benchmarks/"],
+  ["Cite", "/cite/"],
+];
+// Only the production build of a site with a known address may be indexed; a preview never is.
+const preview = process.env.CF_PAGES_BRANCH !== undefined && process.env.CF_PAGES_BRANCH !== "main";
+const indexed = Astro.site !== undefined && !preview;
+const canonical = indexed ? new URL(path, Astro.site).href : null;
+const software = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: "mofsift",
+  description: "Python library for reproducible screening of metal–organic frameworks",
+  codeRepository: site.repository,
+  programmingLanguage: "Python",
+  license: "https://opensource.org/license/mit",
+  version: site.release.version ?? site.developmentVersion,
+  creativeWorkStatus: site.release.version ? "Published" : "In development",
+  author: site.authors.map((a) => ({ "@type": "Person", familyName: a.family, givenName: a.given })),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === "mofsift" ? "mofsift: screen metal–organic frameworks with Python" : `${title} | mofsift`}</title>
+    <meta name="description" content={description} />
+    {!indexed && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {canonical && <meta property="og:image" content={new URL("/social.png", Astro.site).href} />}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(software)} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="/"><Mark />mofsift</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            {nav.map(([label, href]) => (
+              <li><a href={href} aria-current={path.startsWith(href) ? (path === href ? "page" : "true") : undefined}>{label}</a></li>
+            ))}
+            <li><a href={site.repository}>GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <div class="wrap"><slot /></div>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div>
+          <p>mofsift, {how.label}. MIT licence.</p>
+          <p><a href="/releases/">Versions</a>, <a href="/about/">about and contact</a>, <a href={`${site.repository}/issues`}>report a problem</a></p>
+        </div>
+        <div>
+          <p>All structures shown here are hypothetical. A structure that passes the checks is not thereby stable or possible to make.</p>
+        </div>
+        <div>
+          <p>This site sets no cookies, loads nothing from other sites and counts nobody.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="../lib/copy.ts"></script>
+  </body>
+</html>

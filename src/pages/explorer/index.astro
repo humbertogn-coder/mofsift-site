@@ -1,0 +1,118 @@
+---
+import Base from "../../layouts/Base.astro";
+import { demo } from "../../lib/demo.ts";
+import { COLUMNS, show, unitOf, valueOf } from "../../lib/explorer.ts";
+const first = demo.structures.find((s) => s.name === "zn4o_bdc")!;
+const keys = ["formula", "n_atoms", "density", "qc_dimensionality", "qc_pass", "qc_reasons", "lcd", "pld", "accessible_surface_m2_g", "accessible_volume_fraction", "xtb_gap_closed_shell", "xtb_reliability", "relax_converged", "relax_volume_change", "relax_pass", "descriptor_structure"];
+const tools = Object.entries(demo.versions).filter(([, v]) => v);
+---
+<Base title="Explorer" description="Four example structures checked by mofsift: the table, the reason one was left out, and each structure in 3D.">
+  <h1>Explorer</h1>
+  <p class="prose">
+    The four example structures that ship with mofsift, as a real run of version {demo.versions.mofsift} left them. The numbers
+    were calculated beforehand. This page calculates nothing: mofsift runs on your computer or cluster, and nothing you do
+    here leaves your browser.
+  </p>
+
+  <div class="explorer" id="explorer">
+    <section aria-labelledby="table-title">
+      <h2 id="table-title" class="visually-hidden">Table</h2>
+      <form class="controls" id="controls" hidden>
+        <fieldset class="segments">
+          <legend>Show</legend>
+          <label><input type="radio" name="view" value="all" checked /><span>All 4</span></label>
+          <label><input type="radio" name="view" value="selected" /><span>Selected</span></label>
+          <label><input type="radio" name="view" value="excluded" /><span>Excluded</span></label>
+        </fieldset>
+        <fieldset class="segments">
+          <legend>Numbers for the structure</legend>
+          <label><input type="radio" name="numbers" value="as_given" checked /><span>as given</span></label>
+          <label><input type="radio" name="numbers" value="relaxed" /><span>relaxed with CHGNet</span></label>
+        </fieldset>
+        <label class="field">Name, formula or ID<input type="search" id="filter" autocomplete="off" /></label>
+        <button class="button quiet small" type="button" id="clear">Reset</button>
+      </form>
+      <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+        <table class="audit" id="audit">
+          <caption id="caption">All 4 structures, numbers for the structure as given.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Structure</th>
+              <th scope="col">Result</th>
+              {COLUMNS.map((c) => (
+                <th scope="col" class="num" data-key={c.key}>{c.label}<small>{unitOf(demo.columns[c.key]?.unit)}</small></th>
+              ))}
+            </tr>
+          </thead>
+          <tbody id="rows">
+            {demo.structures.map((s) => (
+              <tr data-id={s.id}>
+                <td>{s.name}<br /><small>{s.formula}</small>{s.reason && <><br /><small>{s.reason}</small></>}</td>
+                <td data-label="Result">
+                  <span class={`status ${s.selected ? "yes" : "no"}`}>{s.selected ? "✓ selected" : "✕ excluded"}</span>
+                </td>
+                {COLUMNS.map((c) => {
+                  const value = valueOf(s, c.key, "as_given");
+                  return <td class={`num${value === null ? " none" : ""}`} data-label={`${c.label}${unitOf(demo.columns[c.key]?.unit) ? `, ${unitOf(demo.columns[c.key]?.unit)}` : ""}`}>{show(value, 2)}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p id="empty" hidden role="status">No structure matches. <button class="button quiet small" type="button" id="clear-empty">Reset the filters</button></p>
+      <div class="actions">
+        <button class="button quiet small" type="button" id="csv" hidden>Download these 4 rows (CSV)</button>
+        <a class="button quiet small" href="/demo/bundle.zip" download>Exported bundle, 3 selected (ZIP)</a>
+        <a class="button quiet small" href="/demo/table.csv" download>Full table, 4 rows (CSV)</a>
+        <a class="button quiet small" href="/demo/screen_cifs.py" download>Script</a>
+      </div>
+      <details>
+        <summary>What the columns mean, and where the numbers come from</summary>
+        <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+          <table>
+            <thead><tr><th scope="col">Column</th><th scope="col">Unit</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              {keys.map((k) => <tr><td><code>{k}</code></td><td>{unitOf(demo.columns[k]?.unit) || "none"}</td><td>{demo.columns[k]?.description}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Pores: Zeo++ through pyzeo, probe radius {demo.settings.probe_radius} Å. Electronic levels: {demo.settings.xtb_method} with
+          tblite, at the Gamma point. Relaxation: {demo.settings.relax_backend}, until the largest force is below {demo.settings.relax_fmax} eV/Å.
+          Versions: {tools.map(([k, v]) => `${k} ${v}`).join(", ")}.
+        </p>
+        <p>
+          In 3D: the atoms of the CIF file, in one cell or eight, and the neighbouring atoms that complete the molecules cut by its
+          faces. A line between two atoms means that they are closer than {demo.settings.bond_factor} times the sum of their covalent radii, the rule of
+          the structural checks. A CIF file holds no bonds.
+        </p>
+        <p>The xTB gap is a proxy from a semi-empirical method. It is neither a measured band gap nor a conductivity. <a href="/docs/electronic-descriptors/">What it can tell</a>.</p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="name">
+      <div class="stage" id="stage">
+        <img id="still" src={`/demo/png/${first.name}.png`} alt={`Still picture of ${first.name}`} width="960" height="720" />
+        <div id="viewer" hidden></div>
+        <p class="stage-message" id="message" role="status"></p>
+      </div>
+      <div class="tools" id="tools" hidden>
+        <button class="button quiet small" type="button" data-do="in" aria-label="Zoom in">+</button>
+        <button class="button quiet small" type="button" data-do="out" aria-label="Zoom out">−</button>
+        <button class="button quiet small" type="button" data-do="left" aria-label="Turn left">←</button>
+        <button class="button quiet small" type="button" data-do="right" aria-label="Turn right">→</button>
+        <button class="button quiet small" type="button" data-do="reset">Centre</button>
+        <button class="button quiet small" type="button" data-do="cells" aria-pressed="false">2 × 2 × 2 cells</button>
+      </div>
+      <div class="panel-body" id="details">
+        <h2 id="name">{first.name}</h2>
+        <p>Choose a structure in the table to see it here. Without JavaScript, the CIF files are:
+          {demo.structures.map((s) => <> <a href={`/demo/cif/${s.geometries.as_given.file}`} download>{s.geometries.as_given.file}</a></>)}
+        </p>
+      </div>
+    </section>
+  </div>
+  <p class="prose">{demo.origin}. They are not crystal structures from an experiment.</p>
+  <script src="../../lib/explorer-page.ts"></script>
+</Base>

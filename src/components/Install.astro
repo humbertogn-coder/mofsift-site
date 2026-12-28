@@ -1,0 +1,18 @@
+---
+import Code from "./Code.astro";
+import config from "../../site.config.json";
+import { install, type SiteConfig } from "../lib/site.ts";
+const how = install(config as SiteConfig);
+---
+<div data-install={how.from}>
+  {how.from === "source" && (
+    <p>
+      mofsift is in development and is not on PyPI. These commands install the commit <code>{how.label.split(" ").at(-1)}</code>,
+      which passed the tests on Linux, Windows and macOS. Python 3.11 to 3.13 and git are needed.
+    </p>
+  )}
+  <div class="pair">
+    <Code code={how.unix} lang="bash" name="Linux, macOS, WSL" />
+    <Code code={how.windows} lang="text" name="Windows PowerShell" />
+  </div>
+</div>

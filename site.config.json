@@ -1,0 +1,32 @@
+{
+  "siteUrl": null,
+  "state": "development",
+  "repository": "https://github.com/humbertogn-coder/mofsift",
+  "developmentVersion": "0.1.0.dev0",
+  "verifiedCommit": "730a5fa900b7c0a33ab01baa8fee81ab6cb76b0f",
+  "verifiedOn": "2026-12-27",
+  "release": {
+    "version": null,
+    "date": null,
+    "pypiUrl": null,
+    "githubReleaseUrl": null,
+    "conceptDoi": null,
+    "versionDoi": null
+  },
+  "title": "mofsift: An open-source Python library for reproducible screening of metal–organic frameworks",
+  "authors": [
+    {
+      "family": "Guerrero Navarro",
+      "given": "C. H."
+    },
+    {
+      "family": "Ghotbi",
+      "given": "Maryam"
+    },
+    {
+      "family": "Balbuena",
+      "given": "Perla B."
+    }
+  ],
+  "benchmarksReviewed": false
+}

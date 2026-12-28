@@ -1,0 +1,15 @@
+---
+import { Code as Shiki } from "astro:components";
+interface Props {
+  code: string;
+  lang?: "python" | "bash" | "yaml" | "bibtex" | "text";
+  name?: string;
+  copy?: boolean;
+}
+const { code, lang = "text", name, copy = true } = Astro.props;
+---
+<div class="code">
+  {name && <p class="code-name">{name}</p>}
+  <Shiki code={code} lang={lang === "bibtex" ? "latex" : lang} theme="github-light-high-contrast" />
+  {copy && <button class="copy" type="button" hidden aria-label={`Copy ${name ?? "the code"}`}>Copy</button>}
+</div>

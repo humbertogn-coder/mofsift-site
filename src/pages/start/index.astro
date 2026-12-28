@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import Code from "../../components/Code.astro";
+import Install from "../../components/Install.astro";
+import { demo } from "../../lib/demo.ts";
+const failed = demo.structures.find((s) => !s.selected)!;
+const own = `import mofsift as ms
+
+run = ms.screen("my_folder/", workdir="work_mine", descriptors=["composition"])
+print(run.summary())
+print(run.excluded[["name", "reason"]])
+run.export("results_mine/")`;
+---
+<Base title="Get started" description="Install mofsift, screen four example structures, understand why one fails, and use your own CIF files.">
+  <h1>Get started</h1>
+  <p class="prose">Install the library, screen four small structures, find out why one fails, then use your own files.</p>
+
+  <h2 id="install">1. Install</h2>
+  <Install />
+  <p class="prose">
+    If PowerShell refuses to run scripts, use the Python of the environment directly:
+    <code>.\.venv\Scripts\python.exe -m pip install .</code>
+  </p>
+
+  <h2 id="first">2. Screen the four examples</h2>
+  <p class="prose">Save this as <a href="/demo/screen_cifs.py" download>screen_cifs.py</a> in an empty folder and run it with <code>python screen_cifs.py</code>. It needs no network.</p>
+  <Code code={demo.script} lang="python" />
+  <Code code={`${demo.printed}\n${demo.summary}`} name="Output" copy={false} />
+
+  <h2 id="read">3. Read the result</h2>
+  <div class="prose">
+    <p>
+      Three structures pass. <code>{failed.name}</code> does not: one of its carbon atoms was pushed onto its neighbour. The
+      reason in the table is:
+    </p>
+    <p class="note warn"><code>{failed.reason}</code></p>
+    <p>
+      The first part is the shortest distance that any two atoms may have ({demo.settings.min_distance} Å). The second is the
+      limit for two atoms heavier than hydrogen, or two hydrogen atoms ({demo.settings.min_distance_heavy} Å).
+    </p>
+    <ul>
+      <li><code>run.table</code> holds all four structures, the failed one too.</li>
+      <li><code>run.excluded</code> holds what was left out, with the condition it missed and the reason.</li>
+      <li><code>run.selected</code> and the folder <code>results/</code> hold the three that passed.</li>
+      <li><code>results/manifest.json</code> says what produced them: settings, versions, a checksum of every file, and what each column means.</li>
+    </ul>
+    <p>Run the script again: it reads what it has already calculated. <a href="/explorer/">The same four structures in 3D</a>.</p>
+  </div>
+
+  <h2 id="own">4. Use your own CIF files</h2>
+  <Code code={own} lang="python" />
+  <div class="prose">
+    <p>
+      Subfolders are searched, and spaces in the path are fine. A file that cannot be read costs one row, not the run. For a
+      single structure give the file: <code>ms.screen("my_structure.cif")</code>.
+    </p>
+    <p>
+      The checks were written for ordered frameworks with all their atoms. A CIF from an experiment often has solvent, split
+      positions or missing hydrogen atoms: look at the reason before you believe that a structure is wrong.
+      <a href="/docs/limitations/">What the checks do not tell you</a>.
+    </p>
+  </div>
+
+  <h2 id="next">5. Go on</h2>
+  <ul class="prose">
+    <li><a href="/examples/">Examples</a>: pores and xTB, a relaxation first, structures from building blocks, the command line.</li>
+    <li><a href="/docs/python/">Python</a> and <a href="/docs/cli/">command line</a>: every argument and every command.</li>
+    <li><a href="/docs/troubleshooting/">Messages and what to do about them</a>.</li>
+  </ul>
+</Base>

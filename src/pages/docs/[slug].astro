@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import DocsNav from "../../components/DocsNav.astro";
+import Level from "../../components/Level.astro";
+import source from "../../data/docs-source.json";
+import config from "../../../site.config.json";
+
+export async function getStaticPaths() {
+  return (await getCollection("docs")).map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+const parts = headings.filter((h) => h.depth === 2);
+const plain = (page.body ?? "").replace(/<!--[\s\S]*?-->/g, "").trim().split("\n\n").find((p) => /^[A-Za-z`*\[]/.test(p)) ?? page.data.title;
+const description = plain.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "").replace(/\s+/g, " ").slice(0, 155);
+---
+<Base title={page.data.title} description={description}>
+  <div class="docs">
+    <DocsNav current={page.id} />
+    <article class="doc">
+      <h1>{page.data.title}</h1>
+      {page.data.maturity && page.data.maturity !== "Core" && (
+        <p class="note warn"><Level level={page.data.maturity} />{" "}
+          {page.data.maturity === "Optional" ? "Needs an extra package. Run with the real tool on Linux." : "Works and is tested. What it is worth for a decision is not established, and it may change."}
+        </p>
+      )}
+      {parts.length > 3 && (
+        <details>
+          <summary>On this page</summary>
+          <ul>{parts.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </details>
+      )}
+      <div class="prose"><Content /></div>
+      <p class="source">
+        For mofsift {source.version}, commit <code>{source.commit.slice(0, 7)}</code> ({source.commitDate}).
+        {page.data.onGithub && <> Source: <a href={`${config.repository}/blob/main/${page.data.source}`}>{page.data.source}</a>.</>}
+      </p>
+    </article>
+  </div>
+</Base>

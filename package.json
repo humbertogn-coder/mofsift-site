@@ -1,0 +1,35 @@
+{
+  "name": "mofsift-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The website of mofsift: documentation, examples and a structure explorer. Static; no server, no account.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check && node scripts/check-config.ts",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "build": "astro build --force",
+    "preview": "astro preview",
+    "test:e2e": "playwright test",
+    "sync-docs": "node scripts/sync-docs.ts"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@fontsource/ibm-plex-sans": "6.0.1",
+    "3dmol": "3.0.0",
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  }
+}

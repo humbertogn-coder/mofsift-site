@@ -16,9 +16,9 @@ for (const structure of demo.structures) {
     if (!existsSync(new URL(`../public/demo/cif/${geometry.file}`, import.meta.url))) found.push(`missing ${geometry.file}`);
   }
 }
-if (demo.versions.mofsift !== config.developmentVersion && demo.versions.mofsift !== config.release.version) {
-  found.push(`the demo was made with mofsift ${demo.versions.mofsift}, which is neither the development version nor the release`);
-}
+const expected = config.release.version ?? config.developmentVersion;
+if (demo.versions.mofsift !== expected) found.push(`the demo was made with mofsift ${demo.versions.mofsift}, and the site is about ${expected}`);
+if (docs.version !== expected) found.push(`the documentation is that of mofsift ${docs.version}, and the site is about ${expected}`);
 if (found.length) {
   console.error(found.map((p) => `- ${p}`).join("\n"));
   process.exit(1);

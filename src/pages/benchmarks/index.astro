@@ -16,7 +16,7 @@ const x = (v: number) => 190 + (v / top) * 470;
 const height = 44 + nodes.length * 34 + 30;
 const ticks = Array.from({ length: top / 4 + 1 }, (_, i) => i * 4);
 ---
-<Base title="Benchmarks" description="What was measured with mofsift, on how many structures, and what the numbers do not show.">
+<Base title="Benchmarks" description="What was measured with mofsift, on how many structures, and what the numbers do not show." draft={!config.benchmarksReviewed}>
   <h1>Benchmarks</h1>
   <div class="prose">
     {!config.benchmarksReviewed && (

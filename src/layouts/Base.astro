@@ -10,9 +10,10 @@ import { install, type SiteConfig } from "../lib/site.ts";
 interface Props {
   title: string;
   description: string;
-  wide?: boolean;
+  /** Not ready for search engines, whatever the state of the site. */
+  draft?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, draft = false } = Astro.props;
 const site = config as SiteConfig;
 const how = install(site);
 const path = Astro.url.pathname;
@@ -26,7 +27,7 @@ const nav = [
 ];
 // Only the production build of a site with a known address may be indexed; a preview never is.
 const preview = process.env.CF_PAGES_BRANCH !== undefined && process.env.CF_PAGES_BRANCH !== "main";
-const indexed = Astro.site !== undefined && !preview;
+const indexed = Astro.site !== undefined && !preview && !draft;
 const canonical = indexed ? new URL(path, Astro.site).href : null;
 const software = {
   "@context": "https://schema.org",

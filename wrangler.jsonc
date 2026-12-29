@@ -1,0 +1,14 @@
+// The site on Cloudflare Workers: the files of dist/ and no Worker script.
+// With this file "npx wrangler deploy" publishes what "npm run build" made. Without it wrangler rewrites the
+// project (it adds an adapter and builds again), and that build fails.
+// "name" has to be the name of the Worker in the Cloudflare dashboard.
+{
+  "name": "mofsift-site",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

@@ -51,23 +51,25 @@ not exist, and the site then says nothing of it. After a release:
 
 `benchmarksReviewed` becomes `true` when the authors have read `/benchmarks/` and agree. Until then the page says that it is a draft.
 
-## Put it online (nothing is online yet)
+## Put it online
 
-For Cloudflare Pages, as **a new project**. Do not touch the Worker of MOF Discovery Studio.
+On Cloudflare Workers, as **a Worker of its own** made from this repository (Workers & Pages, "Create application"). Do not touch
+the Worker of MOF Discovery Studio. `wrangler.jsonc` says what is published: the files of `dist/`, without any script.
 
-| Setting | Value |
+| Setting (Settings, Build) | Value |
 |---|---|
+| Name of the Worker | `mofsift-site`; another name has to be written in `wrangler.jsonc` too |
 | Production branch | `main` |
 | Build command | `npm run build` |
-| Output directory | `dist` |
-| Environment variable | `SITE_URL` = `https://` and the address the project got. Production only |
+| Deploy command | `npx wrangler deploy` |
+| Build variable | `SITE_URL` = `https://` and the address the site got, once search engines may show it |
 | Node.js | from `.node-version` |
 
 - Without `SITE_URL` (and with `siteUrl` empty in `site.config.json`) every page asks search engines to stay away, and there is no
   canonical address. Previews of other branches ask the same even with it.
 - `public/_headers` sets a content security policy that forbids code from elsewhere. The tests run under the same policy.
-- To go back, choose the last good deployment in the dashboard of the project and roll back to it, or revert the commit.
-- Any other static host works. It has to serve `404.html` for unknown addresses.
+- To go back, choose the last good deployment in the dashboard of the Worker and roll back to it, or revert the commit.
+- Any other static host works, Cloudflare Pages included (output directory `dist`). It has to serve `404.html` for unknown addresses.
 
 Before the first deployment: the commit of mofsift named in `src/data/docs-source.json` must be on GitHub, or links to new files
 lead nowhere. `node scripts/check-links.ts` asks GitHub.

@@ -55,6 +55,12 @@ export function problems(config: SiteConfig): string[] {
   return found;
 }
 
+/** Whether this is a build of another branch than main, on Cloudflare Workers or Pages. */
+export function isPreview(env: Record<string, string | undefined>): boolean {
+  const branch = env.WORKERS_CI_BRANCH ?? env.CF_PAGES_BRANCH;
+  return branch !== undefined && branch !== "main";
+}
+
 export interface Install {
   /** Where the commands take mofsift from. */
   from: "pypi" | "source";

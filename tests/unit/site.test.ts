@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { STUDY_DOI, citation, install, problems, type SiteConfig } from "../../src/lib/site.ts";
+import { STUDY_DOI, citation, install, isPreview, problems, type SiteConfig } from "../../src/lib/site.ts";
 
 const config: SiteConfig = JSON.parse(readFileSync(new URL("../../site.config.json", import.meta.url), "utf8"));
 const before: SiteConfig = { ...config, state: "development", release: { version: null, date: null, pypiUrl: null, githubReleaseUrl: null, conceptDoi: null, versionDoi: null } };
@@ -56,4 +56,16 @@ test("the citation keeps the authors, their order and compound names", () => {
   const { text, bibtex } = citation(before);
   assert.ok(text.startsWith("C. H. Guerrero Navarro, M. Ghotbi and P. B. Balbuena. mofsift: "));
   assert.ok(bibtex.includes("author  = {{Guerrero Navarro}, C. H. and Ghotbi, Maryam and Balbuena, Perla B.}"));
+});
+
+test("only a build of another branch is a preview", () => {
+  assert.ok(!isPreview({}) && !isPreview({ WORKERS_CI_BRANCH: "main" }) && !isPreview({ CF_PAGES_BRANCH: "main" }));
+  assert.ok(isPreview({ WORKERS_CI_BRANCH: "draft" }) && isPreview({ CF_PAGES_BRANCH: "draft" }));
+});
+
+test("Cloudflare gets the built files and no script, under a name of its own", () => {
+  const text = readFileSync(new URL("../../wrangler.jsonc", import.meta.url), "utf8");
+  const wrangler = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
+  assert.deepEqual(wrangler.assets, { directory: "./dist", not_found_handling: "404-page" });
+  assert.ok(!("main" in wrangler) && wrangler.name !== "mof-discovery-studio");
 });

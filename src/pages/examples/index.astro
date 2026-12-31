@@ -116,7 +116,14 @@ const first = demo.structures.find((s) => s.name === "zn4o_bdc")!;
   </p>
 
   <h2 id="blocks">Structures from building blocks</h2>
-  <p class="prose">Needs the extra <code>generate</code> (PORMAKE). Run on Linux only so far. <a href="/recipes/from_blocks.py" download>from_blocks.py</a></p>
+  <p class="prose">
+    Needs the extra <code>generate</code>, which brings PORMAKE. Run on Linux only so far. <a href="/recipes/from_blocks.py" download>from_blocks.py</a>
+  </p>
+  <Code code={'python -m pip install ".[generate]" "pormake<1"'} lang="bash" />
+  <p class="prose">
+    Keep the second part. PORMAKE 1.0, of December 31, 2026, builds larger cells, and this commit of mofsift then rejects them because
+    the formula is not that of one set of blocks.
+  </p>
   <Code code={file("from_blocks.py")} lang="python" />
   <p class="prose">
     <code>pcu</code> is a net with six-connected vertices, <code>N16</code> the Zn<sub>4</sub>O node and <code>E14</code> the BDC

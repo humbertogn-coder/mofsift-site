@@ -71,7 +71,7 @@ const info = {
   commit,
   version,
   commitDate: git("show", "-s", "--format=%cs", commit).trim(),
-  copiedOn: new Date().toISOString().slice(0, 10),
+  copiedOn: new Date().toLocaleDateString("sv"), // YYYY-MM-DD, local time
   origin: repository,
   pages: record,
 };

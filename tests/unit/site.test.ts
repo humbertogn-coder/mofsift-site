@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { STUDY_DOI, citation, install, isPreview, problems, type SiteConfig } from "../../src/lib/site.ts";
+import { STUDY_DOI, citation, install, isPreview, mixedCommits, problems, strayCommits, type SiteConfig } from "../../src/lib/site.ts";
 
 const config: SiteConfig = JSON.parse(readFileSync(new URL("../../site.config.json", import.meta.url), "utf8"));
 const before: SiteConfig = { ...config, state: "development", release: { version: null, date: null, pypiUrl: null, githubReleaseUrl: null, conceptDoi: null, versionDoi: null } };
@@ -68,4 +68,14 @@ test("Cloudflare gets the built files and no script, under a name of its own", (
   const wrangler = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
   assert.deepEqual(wrangler.assets, { directory: "./dist", not_found_handling: "404-page" });
   assert.ok(!("main" in wrangler) && wrangler.name !== "mof-discovery-studio");
+});
+
+test("parts made from another commit, and commits nobody explained, are found", () => {
+  const here = config.verifiedCommit;
+  assert.deepEqual(mixedCommits(config, { docs: here, demo: here }), []);
+  assert.match(mixedCommits(config, { docs: here, demo: "f".repeat(40) })[0], /^demo is from fffffff/);
+  assert.deepEqual(strayCommits(config, `git checkout ${here} and \`${here.slice(0, 7)}\``), []);
+  assert.deepEqual(strayCommits(config, `see \`${Object.keys(config.otherCommits)[0]}\``), []);
+  assert.deepEqual(strayCommits(config, `git checkout ${"a".repeat(40)}, commit abcdef1, https://x/commit/1234567`), ["a".repeat(40), "abcdef1", "1234567"]);
+  assert.deepEqual(strayCommits(config, "sha256 " + "a".repeat(64)), []);
 });

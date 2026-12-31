@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Code from "../../components/Code.astro";
 import Install from "../../components/Install.astro";
+import Ways from "../../components/Ways.astro";
 import { demo } from "../../lib/demo.ts";
 const failed = demo.structures.find((s) => !s.selected)!;
 const own = `import mofsift as ms
@@ -13,7 +14,9 @@ run.export("results_mine/")`;
 ---
 <Base title="Get started" description="Install mofsift, screen four example structures, understand why one fails, and use your own CIF files.">
   <h1>Get started</h1>
-  <p class="prose">Install the library, screen four small structures, find out why one fails, then use your own files.</p>
+  <h2 id="ways">Three ways in</h2>
+  <Ways />
+  <p class="prose">The rest of this page is the second way: install the library, screen four small structures, find out why one fails, then use your own files.</p>
 
   <h2 id="install">1. Install</h2>
   <Install />
@@ -23,7 +26,7 @@ run.export("results_mine/")`;
   </p>
 
   <h2 id="first">2. Screen the four examples</h2>
-  <p class="prose">Save this as <a href="/demo/screen_cifs.py" download>screen_cifs.py</a> in an empty folder and run it with <code>python screen_cifs.py</code>. It needs no network.</p>
+  <p class="prose">Expect three selected structures and one that is left out, with the reason. Save this as <a href="/demo/screen_cifs.py" download>screen_cifs.py</a> in an empty folder and run it with <code>python screen_cifs.py</code>. It needs no network.</p>
   <Code code={demo.script} lang="python" />
   <Code code={`${demo.printed}\n${demo.summary}`} name="Output" copy={false} />
 

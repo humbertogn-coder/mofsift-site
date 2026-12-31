@@ -1,0 +1,130 @@
+{
+ "schema_version": 1,
+ "mofsift_commit": "8c1296803af7d3aa655d8bca5803a88cd7236c12",
+ "made_on": "2026-12-30",
+ "versions": {
+  "mofsift": "0.1.0.dev0",
+  "ase": "3.30.0",
+  "chgnet": "0.4.2",
+  "pymatgen": "2026.10.24",
+  "pyzeo": "0.2.0",
+  "tblite": "0.8.0",
+  "torch": "2.16.0",
+  "rdkit": "2026.9.3"
+ },
+ "settings": {
+  "bond_factor": 1.2,
+  "min_distance": 0.7,
+  "min_distance_heavy": 1.0,
+  "probe_radius": 1.86,
+  "xtb_method": "GFN1-xTB",
+  "relax_backend": "chgnet",
+  "relax_fmax": 0.05,
+  "relax_max_steps": 1500,
+  "relax_model": "CHGNet 0.3.0",
+  "relax_model_sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1"
+ },
+ "files": {
+  "01_basic_screening.zip": {
+   "sha256": "74a94203153b5c5b97444750db846d858ecab183d2dd6cee6cc832fbf70fd654",
+   "bytes": 27310,
+   "recipe": "01_basic_screening.py",
+   "geometry": "as_given",
+   "holds": "all rows, the excluded ones, the bundle of the selected ones, the CIF files, the recipe"
+  },
+  "02_geometry_and_xtb.zip": {
+   "sha256": "a47281f2e3eb1dc76a2ed6777ad1e635d8b39df3fb030bb6445c71aa36c7a7f8",
+   "bytes": 28850,
+   "recipe": "02_geometry_and_xtb.py",
+   "geometry": "as_given",
+   "holds": "all rows, the excluded ones, the bundle of the selected ones, the CIF files, the recipe"
+  },
+  "03_chgnet_relaxation.zip": {
+   "sha256": "5432871ee78921276d6e233bb79ca9085ea439b446a6697e387e2bc35d2601e5",
+   "bytes": 41675,
+   "recipe": "03_chgnet_relaxation.py",
+   "geometry": "relaxed",
+   "holds": "all rows, the excluded ones, the bundle of the selected ones, the CIF files, the recipe"
+  },
+  "bundle.zip": {
+   "sha256": "6744a0c05969e0859d6cf4b949a045a1e8ceb32450c96cb34e513b6e96b960d1",
+   "bytes": 18462,
+   "recipe": "screen_cifs.py",
+   "geometry": "as_given",
+   "holds": "the exported bundle: selected structures only"
+  },
+  "cif/damaged_zn4o_bdc.cif": {
+   "sha256": "a91e455a274529ca23bf55e409e3993c2d2e2a73c5e193ffb3b91d4b4b234728",
+   "bytes": 2218,
+   "id": "msf-8e5f19d995e2f4f3",
+   "geometry": "as_given",
+   "recipe": "02_geometry_and_xtb.py"
+  },
+  "cif/zn4o_bdc.cif": {
+   "sha256": "951257edad25aeb04036f4baf81b65d11592cb8a6bc21dda38a893c062e7174b",
+   "bytes": 2182,
+   "id": "msf-5d2c71888d0e0ca1",
+   "geometry": "as_given",
+   "recipe": "02_geometry_and_xtb.py"
+  },
+  "cif/zn4o_bdc_nh2.cif": {
+   "sha256": "82cc78c3a24e2f0e8b82afb334e339a441254b6c5e5e3da73487441f1e04fba2",
+   "bytes": 2370,
+   "id": "msf-92f24c0963681d3c",
+   "geometry": "as_given",
+   "recipe": "02_geometry_and_xtb.py"
+  },
+  "cif/zn4o_bdc_nh2_relaxed.cif": {
+   "sha256": "ea1ef28e4dfc13318edba34db026f91b0b554d307d587c00d81fc9310ae54c6c",
+   "bytes": 5955,
+   "id": "msf-92f24c0963681d3c",
+   "geometry": "relaxed",
+   "recipe": "03_chgnet_relaxation.py"
+  },
+  "cif/zn4o_bdc_relaxed.cif": {
+   "sha256": "9a34dcdf9e87f7ccae13035918d79af16018f6c71fca462d162b1cd9940f3021",
+   "bytes": 5462,
+   "id": "msf-5d2c71888d0e0ca1",
+   "geometry": "relaxed",
+   "recipe": "03_chgnet_relaxation.py"
+  },
+  "cif/zn4o_bpdc.cif": {
+   "sha256": "55844947ebe810da3fa15f684b93690fdd0d75662fa55fd9ef413c4ca3c12d70",
+   "bytes": 3083,
+   "id": "msf-d26952b1ddf85ae6",
+   "geometry": "as_given",
+   "recipe": "02_geometry_and_xtb.py"
+  },
+  "cif/zn4o_bpdc_relaxed.cif": {
+   "sha256": "e33bfba6d9fa6c96dcc028a3bb302e2d626761d9786ca0b06570a4033032681c",
+   "bytes": 8154,
+   "id": "msf-d26952b1ddf85ae6",
+   "geometry": "relaxed",
+   "recipe": "03_chgnet_relaxation.py"
+  },
+  "columns.csv": {
+   "sha256": "8541f4bc01811b7000572d4299350a1e642de3f49703adc8df12291004198169",
+   "bytes": 2317,
+   "holds": "meaning and unit of every column"
+  },
+  "screen_cifs.py": {
+   "sha256": "30d5b406c37d57650ebf043ae4d822411947b4269334ca0abf32eed785e82698",
+   "bytes": 256,
+   "holds": "the short script of the start page"
+  },
+  "table.csv": {
+   "sha256": "07a43da496851e808482d5006f0ad9a860ee2afed9287333757defede58f39d6",
+   "bytes": 1343,
+   "recipe": "02_geometry_and_xtb.py",
+   "geometry": "as_given",
+   "holds": "all structures"
+  },
+  "table_relaxed.csv": {
+   "sha256": "e0cf94a1f3186a842f83a5a012f00644ec0789bf0747560bfb8c217424c98769",
+   "bytes": 1322,
+   "recipe": "03_chgnet_relaxation.py",
+   "geometry": "relaxed",
+   "holds": "all structures"
+  }
+ }
+}

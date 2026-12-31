@@ -1,6 +1,14 @@
 {
- "schema_version": 1,
+ "schema_version": 2,
  "origin": "mofsift.example_cifs: hypothetical structures assembled with PORMAKE for the examples (MIT)",
+ "source": {
+  "commit": "8c1296803af7d3aa655d8bca5803a88cd7236c12",
+  "commit_date": "2026-12-29",
+  "files_compared": 125,
+  "made_on": "2026-12-30",
+  "python": "3.12.3",
+  "system": "Linux"
+ },
  "versions": {
   "mofsift": "0.1.0.dev0",
   "ase": "3.30.0",
@@ -14,6 +22,44 @@
  "printed": "                     id         formula  qc_pass\n0  msf-8e5f19d995e2f4f3    C24H12O13Zn4    False\n1  msf-5d2c71888d0e0ca1    C24H12O13Zn4     True\n2  msf-92f24c0963681d3c  C24H15N3O13Zn4     True\n3  msf-d26952b1ddf85ae6    C42H24O13Zn4     True",
  "summary": "mofsift 0.1.0.dev0, project cifs: 4 structure(s)\n  read:              4 ok\n  structural checks: 3 passed, 1 did not\n  relaxed:           not asked for\n  pore geometry:     not asked for\n  xTB:               not asked for\n  selected:          3 of 4 (qc_pass == True)\n    left out: damaged_zn4o_bdc: 1 pair(s) closer than 0.7 A; 1 heavy-heavy or H-H pair(s) closer than 1 A\n  full table: work/05_filter.csv\nPassing the checks does not make a structure stable or synthesisable.",
  "script": "import mofsift as ms\n\nms.example_cifs(\"cifs\")  # four small structures that ship with mofsift\nrun = ms.screen(\"cifs/\", workdir=\"work\", descriptors=[\"composition\"])\n\nprint(run.table[[\"id\", \"formula\", \"qc_pass\"]])\nprint(run.summary())\nrun.export(\"results/\")\n",
+ "recipes": [
+  {
+   "file": "01_basic_screening.py",
+   "zip": "01_basic_screening.zip",
+   "title": "Structural checks and composition",
+   "geometry": "as_given",
+   "extras": "",
+   "reproduces": "which structures pass, why one is left out, and the basic bundle. No pores and no xTB levels.",
+   "needs": "Linux, macOS or Windows. No optional program.",
+   "time": "seconds",
+   "structures": 4,
+   "selected": 3
+  },
+  {
+   "file": "02_geometry_and_xtb.py",
+   "zip": "02_geometry_and_xtb.zip",
+   "title": "Pores and xTB levels, structure as given",
+   "geometry": "as_given",
+   "extras": "zeo,xtb",
+   "reproduces": "the numbers of the explorer for the structure \"as given\".",
+   "needs": "Linux, macOS or WSL: pyzeo (Zeo++) and tblite (xTB) have no Windows builds. Run by us on Linux only.",
+   "time": "less than a minute",
+   "structures": 4,
+   "selected": 3
+  },
+  {
+   "file": "03_chgnet_relaxation.py",
+   "zip": "03_chgnet_relaxation.zip",
+   "title": "Relaxation with CHGNet, then pores and xTB levels",
+   "geometry": "relaxed",
+   "extras": "relax,zeo,xtb",
+   "reproduces": "the numbers of the explorer for the structure \"relaxed with CHGNet\".",
+   "needs": "Linux, macOS or WSL, and several GB for PyTorch. Run by us on Linux only.",
+   "time": "about three minutes on two CPU cores",
+   "structures": 4,
+   "selected": 3
+  }
+ ],
  "columns": {
   "formula": {
    "stage": "generate",
@@ -123,7 +169,10 @@
   "probe_radius": 1.86,
   "xtb_method": "GFN1-xTB",
   "relax_backend": "chgnet",
-  "relax_fmax": 0.05
+  "relax_fmax": 0.05,
+  "relax_max_steps": 1500,
+  "relax_model": "CHGNet 0.3.0",
+  "relax_model_sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1"
  },
  "structures": [
   {
@@ -142,8 +191,9 @@
    "geometries": {
     "as_given": {
      "file": "damaged_zn4o_bdc.cif",
+     "sha256": "a91e455a274529ca23bf55e409e3993c2d2e2a73c5e193ffb3b91d4b4b234728",
      "values": {
-      "density": 0.5501,
+      "density": 0.55006,
       "volume": 2324.097,
       "lcd": null,
       "pld": null,
@@ -152,7 +202,8 @@
       "xtb_gap_closed_shell": null,
       "xtb_reliability": null
      },
-     "descriptor_structure": "generated",
+     "descriptor_structure": null,
+     "not_calculated": "did not pass qc",
      "cell": [
       13.246,
       13.246,
@@ -168,6 +219,9 @@
       "Zn": 4
      }
     }
+   },
+   "absent": {
+    "relaxed": "did not pass qc"
    }
   },
   {
@@ -186,17 +240,19 @@
    "geometries": {
     "as_given": {
      "file": "zn4o_bdc.cif",
+     "sha256": "951257edad25aeb04036f4baf81b65d11592cb8a6bc21dda38a893c062e7174b",
      "values": {
-      "density": 0.5501,
+      "density": 0.55006,
       "volume": 2324.097,
       "lcd": 13.6119,
       "pld": 9.9498,
       "accessible_surface_m2_g": 3801.8,
-      "accessible_volume_fraction": 0.395,
+      "accessible_volume_fraction": 0.39502,
       "xtb_gap_closed_shell": 2.8584,
       "xtb_reliability": "ok"
      },
      "descriptor_structure": "generated",
+     "not_calculated": null,
      "cell": [
       13.246,
       13.246,
@@ -214,8 +270,9 @@
     },
     "relaxed": {
      "file": "zn4o_bdc_relaxed.cif",
+     "sha256": "9a34dcdf9e87f7ccae13035918d79af16018f6c71fca462d162b1cd9940f3021",
      "values": {
-      "density": 0.578,
+      "density": 0.57798,
       "volume": 2211.838,
       "lcd": 13.4977,
       "pld": 9.5643,
@@ -225,6 +282,7 @@
       "xtb_reliability": "ok"
      },
      "descriptor_structure": "relaxed",
+     "not_calculated": null,
      "cell": [
       13.042,
       13.086,
@@ -244,11 +302,12 @@
       "relax_pass": true,
       "relax_volume_change": -4.83,
       "relax_max_angle_change": 0.0,
-      "relax_n_steps": 167,
+      "relax_n_steps": 167.0,
       "relax_model": "CHGNet 0.3.0"
      }
     }
-   }
+   },
+   "absent": {}
   },
   {
    "id": "msf-92f24c0963681d3c",
@@ -266,17 +325,19 @@
    "geometries": {
     "as_given": {
      "file": "zn4o_bdc_nh2.cif",
+     "sha256": "82cc78c3a24e2f0e8b82afb334e339a441254b6c5e5e3da73487441f1e04fba2",
      "values": {
-      "density": 0.6199,
+      "density": 0.61992,
       "volume": 2182.835,
       "lcd": 11.0309,
       "pld": 7.6583,
       "accessible_surface_m2_g": 3570.65,
-      "accessible_volume_fraction": 0.3509,
+      "accessible_volume_fraction": 0.35086,
       "xtb_gap_closed_shell": 2.7369,
       "xtb_reliability": "ok"
      },
      "descriptor_structure": "generated",
+     "not_calculated": null,
      "cell": [
       12.972,
       12.972,
@@ -295,8 +356,9 @@
     },
     "relaxed": {
      "file": "zn4o_bdc_nh2_relaxed.cif",
+     "sha256": "ea1ef28e4dfc13318edba34db026f91b0b554d307d587c00d81fc9310ae54c6c",
      "values": {
-      "density": 0.6105,
+      "density": 0.61048,
       "volume": 2216.61,
       "lcd": 11.1526,
       "pld": 7.9135,
@@ -306,6 +368,7 @@
       "xtb_reliability": "ok"
      },
      "descriptor_structure": "relaxed",
+     "not_calculated": null,
      "cell": [
       13.033,
       13.071,
@@ -326,11 +389,12 @@
       "relax_pass": true,
       "relax_volume_change": 1.55,
       "relax_max_angle_change": 0.06,
-      "relax_n_steps": 193,
+      "relax_n_steps": 193.0,
       "relax_model": "CHGNet 0.3.0"
      }
     }
-   }
+   },
+   "absent": {}
   },
   {
    "id": "msf-d26952b1ddf85ae6",
@@ -348,17 +412,19 @@
    "geometries": {
     "as_given": {
      "file": "zn4o_bpdc.cif",
+     "sha256": "55844947ebe810da3fa15f684b93690fdd0d75662fa55fd9ef413c4ca3c12d70",
      "values": {
       "density": 0.2907,
       "volume": 5701.762,
       "lcd": 20.0156,
       "pld": 14.5361,
       "accessible_surface_m2_g": 5330.21,
-      "accessible_volume_fraction": 0.6079,
+      "accessible_volume_fraction": 0.60788,
       "xtb_gap_closed_shell": 2.184,
       "xtb_reliability": "ok"
      },
      "descriptor_structure": "generated",
+     "not_calculated": null,
      "cell": [
       17.865,
       17.865,
@@ -376,17 +442,19 @@
     },
     "relaxed": {
      "file": "zn4o_bpdc_relaxed.cif",
+     "sha256": "e33bfba6d9fa6c96dcc028a3bb302e2d626761d9786ca0b06570a4033032681c",
      "values": {
-      "density": 0.3146,
+      "density": 0.31461,
       "volume": 5268.346,
       "lcd": 18.9185,
       "pld": 13.7495,
       "accessible_surface_m2_g": 5113.48,
-      "accessible_volume_fraction": 0.6006,
+      "accessible_volume_fraction": 0.60056,
       "xtb_gap_closed_shell": 2.9216,
       "xtb_reliability": "ok"
      },
      "descriptor_structure": "relaxed",
+     "not_calculated": null,
      "cell": [
       17.459,
       17.414,
@@ -406,11 +474,12 @@
       "relax_pass": true,
       "relax_volume_change": -7.6,
       "relax_max_angle_change": 0.0,
-      "relax_n_steps": 302,
+      "relax_n_steps": 302.0,
       "relax_model": "CHGNet 0.3.0"
      }
     }
-   }
+   },
+   "absent": {}
   }
  ]
 }

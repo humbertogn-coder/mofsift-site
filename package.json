@@ -14,6 +14,7 @@
     "test": "node --test \"tests/unit/*.test.ts\"",
     "build": "astro build --force",
     "preview": "astro preview",
+    "test:build": "node --test \"tests/build/*.test.ts\"",
     "test:e2e": "playwright test",
     "sync-docs": "node scripts/sync-docs.ts"
   },

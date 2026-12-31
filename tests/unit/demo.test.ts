@@ -46,7 +46,7 @@ test("the table for download is the table of the page", () => {
   assert.equal(table.length, 4);
   for (const s of demo.structures) {
     const row = table.find((r) => r.id === s.id)!;
-    assert.equal(row.filter_pass === "True", s.selected);
+    assert.equal(row.selected === "true", s.selected);
     for (const key of ["lcd", "pld", "xtb_gap_closed_shell"]) {
       const value = valueOf(s, key, "as_given");
       if (value === null) assert.equal(row[key], null);
@@ -92,10 +92,10 @@ test("missing values are shown as missing, sorted last, and empty in the file", 
     const values = order.slice(0, 3).map((s) => Number(valueOf(s, "lcd", "as_given")));
     assert.deepEqual(values, [...values].sort((a, b) => (descending ? b - a : a - b)));
   }
-  const out = csv(rows(demo.structures, { ...START, view: "excluded" }), "as_given");
+  const out = csv(rows(demo.structures, { ...START, view: "excluded" }), "as_given", demo.columns);
   const [row] = read(out);
   assert.equal(row.lcd, null);
-  assert.equal(row.reason, demo.structures.find((s) => !s.selected)!.reason);
+  assert.equal(row.excluded_because, demo.structures.find((s) => !s.selected)!.reason);
 });
 
 test("filters: view, text, and nothing found", () => {

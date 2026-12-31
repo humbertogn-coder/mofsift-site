@@ -1,0 +1,19 @@
+---
+import { demo } from "../lib/demo.ts";
+const selected = demo.structures.filter((s) => s.selected).length;
+const all = demo.structures.length;
+---
+<ol class="ways">
+  <li>
+    <h3><a href="/explorer/">Explore the four examples</a></h3>
+    <p>Calculated beforehand. See which {selected} of {all} pass, why one does not, and what a relaxation changes. Nothing to install.</p>
+  </li>
+  <li>
+    <h3><a href="/start/#install">Screen your own CIFs</a></h3>
+    <p>Install the library, then one call: <code>ms.screen("my_folder/")</code>. The files stay on your computer.</p>
+  </li>
+  <li>
+    <h3><a href="/examples/#recipes">Reproduce the calculations</a></h3>
+    <p>Three scripts give the numbers of the explorer: the checks, pores and xTB levels, and the same after a relaxation.</p>
+  </li>
+</ol>

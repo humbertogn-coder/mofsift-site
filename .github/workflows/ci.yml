@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - run: npm run test:build
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
@@ -29,3 +30,21 @@ jobs:
         with:
           name: dist
           path: dist/
+
+  recipe:
+    name: the basic recipe, run as a reader would
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install mofsift at the commit that the site names
+        run: |
+          commit=$(python -c "import json; print(json.load(open('site.config.json'))['verifiedCommit'])")
+          pip install "git+https://github.com/humbertogn-coder/mofsift.git@$commit"
+      - name: Run the recipe in an empty folder and compare it with the explorer
+        run: |
+          mkdir "$RUNNER_TEMP/empty" && cp public/recipes/01_basic_screening.py "$RUNNER_TEMP/empty/"
+          (cd "$RUNNER_TEMP/empty" && python 01_basic_screening.py)
+          python scripts/compare_run.py "$RUNNER_TEMP/empty/mofsift_01_basic_screening"

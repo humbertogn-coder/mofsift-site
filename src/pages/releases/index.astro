@@ -2,7 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import Code from "../../components/Code.astro";
 import config from "../../../site.config.json";
+import { demo } from "../../lib/demo.ts";
 import type { SiteConfig } from "../../lib/site.ts";
+import docs from "../../data/docs-source.json";
 const site = config as SiteConfig;
 const r = site.release;
 ---
@@ -28,11 +30,17 @@ const r = site.release;
         <p>
           Until then, use a commit and write it down with your results. The one on this site,
           <a href={`${site.repository}/commit/${site.verifiedCommit}`}><code>{site.verifiedCommit.slice(0, 7)}</code></a>, passed the
-          tests on Linux, Windows and macOS on {site.verifiedOn}.
+          <a href={`${site.repository}/actions/workflows/ci.yml?query=branch%3Amain`}>tests on GitHub</a> (Linux, Windows and macOS) on {site.verifiedOn}.
         </p>
         <Code code={"git rev-parse HEAD        # the commit you installed\nmofsift --version"} lang="bash" />
       </>
     )}
+    <h2 id="made-from">What this site was made from</h2>
+    <p>
+      One commit, <code>{site.verifiedCommit.slice(0, 7)}</code>, is behind the install commands, the citation, the recipes, the
+      <a href="/docs/">documentation</a> (copied on {docs.copiedOn}), the <a href="/benchmarks/">benchmark numbers</a> and the
+      <a href="/explorer/">explorer</a> (calculated on {demo.source.made_on}). The site is not built when they differ.
+    </p>
     <h2 id="changes">What changed</h2>
     <ul>
       <li><a href={`${site.repository}/blob/main/CHANGELOG.md`}>Changelog</a>: every change, by topic.</li>

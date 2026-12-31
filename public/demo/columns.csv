@@ -1,0 +1,21 @@
+column,unit,description
+formula,,"Formula of the unit cell, Hill order."
+n_atoms,,Atoms in the unit cell.
+qc_dimensionality,,"Periodic ranks of all bonded components, lowest first: 3D for one or more frameworks, 0D+3D for a framework with finite fragments or guests, 2D for sheets, 0D for molecules."
+qc_pass,,No enabled structural check failed. Not a statement about stability or synthesis.
+qc_reasons,,"The failed checks, separated by ; ."
+density,g/cm3,Density from the cell and the atomic masses.
+volume,angstrom3,Cell volume.
+lcd,angstrom,Largest cavity diameter (largest included sphere).
+pld,angstrom,Pore limiting diameter (largest free sphere).
+accessible_surface_m2_g,m2/g,Surface accessible to the probe.
+accessible_volume_fraction,,Fraction of the cell volume accessible to the centre of the probe.
+xtb_gap_closed_shell,eV,xtb_lumo minus xtb_homo for rows without unpaired electrons in which every level is filled or empty within 0.05 electron: the HOMO-LUMO gap of the calculation. Empty for every other row. A proxy of orbital energies; a small value is not conductivity.
+xtb_reliability,,"How well the frontier levels of the calculation are defined: ok (closed shell), limited (open shell with integer occupations, or thermally populated frontier levels), unreliable (fractional occupations, or occupations that contradict the imposed unpaired electrons), not_assessed (stored by an earlier version). Not a statement about agreement with DFT or experiment."
+relax_converged,,"The optimiser reached relax.fmax within relax.max_steps, for the atoms and, when the cell is relaxed, for the cell as well."
+relax_pass,,"The cell changed less than the limits of the config and the relaxed structure passes the structural checks. A screen with a machine-learned potential, not a proof of stability."
+relax_volume_change,percent,Change of the cell volume in the relaxation.
+relax_max_angle_change,degree,Largest change of a cell angle in the relaxation.
+relax_n_steps,,Optimiser steps taken.
+relax_model,,"Potential used for the relaxation, with its version: 'CHGNet 0.3.0'; for the mace backend 'MACE' and the name of the model file; for a calculator of the user the class of the calculator."
+descriptor_structure,,"Structure that pore geometry and xTB read, and that an export carries: relaxed or generated."

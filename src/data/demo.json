@@ -2,10 +2,10 @@
  "schema_version": 2,
  "origin": "mofsift.example_cifs: hypothetical structures assembled with PORMAKE for the examples (MIT)",
  "source": {
-  "commit": "8c1296803af7d3aa655d8bca5803a88cd7236c12",
-  "commit_date": "2026-12-29",
+  "commit": "55255de7dfec906f22780457d3892a3f7e3f1fc7",
+  "commit_date": "2027-01-01",
   "files_compared": 125,
-  "made_on": "2026-12-30",
+  "made_on": "2027-01-01",
   "python": "3.12.3",
   "system": "Linux"
  },

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "mofsift_commit": "8c1296803af7d3aa655d8bca5803a88cd7236c12",
- "made_on": "2026-12-30",
+ "mofsift_commit": "55255de7dfec906f22780457d3892a3f7e3f1fc7",
+ "made_on": "2027-01-01",
  "versions": {
   "mofsift": "0.1.0.dev0",
   "ase": "3.30.0",
@@ -26,29 +26,29 @@
  },
  "files": {
   "01_basic_screening.zip": {
-   "sha256": "74a94203153b5c5b97444750db846d858ecab183d2dd6cee6cc832fbf70fd654",
-   "bytes": 27310,
+   "sha256": "d6f3470f0e423784f98792c3baff0a2790dce7ffe8b4b69da83011d657f9f290",
+   "bytes": 27314,
    "recipe": "01_basic_screening.py",
    "geometry": "as_given",
    "holds": "all rows, the excluded ones, the bundle of the selected ones, the CIF files, the recipe"
   },
   "02_geometry_and_xtb.zip": {
-   "sha256": "a47281f2e3eb1dc76a2ed6777ad1e635d8b39df3fb030bb6445c71aa36c7a7f8",
-   "bytes": 28850,
+   "sha256": "fc7e332499eba172727ebc488a27e7a8a8bb148b3aabcd9f74d3b984dd35237e",
+   "bytes": 28857,
    "recipe": "02_geometry_and_xtb.py",
    "geometry": "as_given",
    "holds": "all rows, the excluded ones, the bundle of the selected ones, the CIF files, the recipe"
   },
   "03_chgnet_relaxation.zip": {
-   "sha256": "5432871ee78921276d6e233bb79ca9085ea439b446a6697e387e2bc35d2601e5",
-   "bytes": 41675,
+   "sha256": "0d341defedffece72e824da384bd0afe121ca5d805f99c4a5231733b0e67004f",
+   "bytes": 41673,
    "recipe": "03_chgnet_relaxation.py",
    "geometry": "relaxed",
    "holds": "all rows, the excluded ones, the bundle of the selected ones, the CIF files, the recipe"
   },
   "bundle.zip": {
-   "sha256": "6744a0c05969e0859d6cf4b949a045a1e8ceb32450c96cb34e513b6e96b960d1",
-   "bytes": 18462,
+   "sha256": "aba81a85404458da5e137fd8ffbdb31cd0153412de404880c332982c0794e198",
+   "bytes": 18459,
    "recipe": "screen_cifs.py",
    "geometry": "as_given",
    "holds": "the exported bundle: selected structures only"

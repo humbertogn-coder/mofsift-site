@@ -9,7 +9,7 @@ Install, in a folder of your choice (Windows PowerShell: .\.venv\Scripts\Activat
 
     git clone https://github.com/humbertogn-coder/mofsift.git
     cd mofsift
-    git checkout 8c1296803af7d3aa655d8bca5803a88cd7236c12
+    git checkout 55255de7dfec906f22780457d3892a3f7e3f1fc7
     python -m venv .venv
     source .venv/bin/activate
     python -m pip install ".[zeo,xtb]"
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import mofsift as ms
 
-COMMIT = "8c1296803af7d3aa655d8bca5803a88cd7236c12"
+COMMIT = "55255de7dfec906f22780457d3892a3f7e3f1fc7"
 OUT = Path("mofsift_02_geometry_and_xtb")
 
 if OUT.exists():

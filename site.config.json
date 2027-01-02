@@ -3,10 +3,9 @@
   "state": "development",
   "repository": "https://github.com/humbertogn-coder/mofsift",
   "developmentVersion": "0.1.0.dev0",
-  "verifiedCommit": "8c1296803af7d3aa655d8bca5803a88cd7236c12",
-  "verifiedOn": "2026-12-29",
+  "verifiedCommit": "55255de7dfec906f22780457d3892a3f7e3f1fc7",
+  "verifiedOn": "2027-01-01",
   "otherCommits": {
-    "730a5fa": "mofsift, the commit whose test run docs/validation.md names; its library code is that of verifiedCommit",
     "3cadf19": "MOF_3D_Generator, the state of the study that the benchmark files were taken from"
   },
   "release": {

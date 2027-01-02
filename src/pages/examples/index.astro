@@ -119,10 +119,9 @@ const first = demo.structures.find((s) => s.name === "zn4o_bdc")!;
   <p class="prose">
     Needs the extra <code>generate</code>, which brings PORMAKE. Run on Linux only so far. <a href="/recipes/from_blocks.py" download>from_blocks.py</a>
   </p>
-  <Code code={'python -m pip install ".[generate]" "pormake<1"'} lang="bash" />
+  <Code code={'python -m pip install ".[generate]"'} lang="bash" />
   <p class="prose">
-    Keep the second part. PORMAKE 1.0, of December 31, 2026, builds larger cells, and this commit of mofsift then rejects them because
-    the formula is not that of one set of blocks.
+    The extra asks for PORMAKE below 1.0. Version 1.0 builds larger cells, which mofsift rejects.
   </p>
   <Code code={file("from_blocks.py")} lang="python" />
   <p class="prose">

@@ -1,5 +1,5 @@
 {
-  "commit": "8c1296803af7d3aa655d8bca5803a88cd7236c12",
+  "commit": "55255de7dfec906f22780457d3892a3f7e3f1fc7",
   "dataset": "Zenodo 10.5281/zenodo.25618593 (CC BY 4.0) and the tables of MOF_3D_Generator (CC BY 4.0)",
   "method": "VASP 6.3.2, PBE-D3(BJ), 520 eV, no Hubbard U",
   "population": {

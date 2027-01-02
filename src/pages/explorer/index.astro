@@ -1,8 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { demo } from "../../lib/demo.ts";
-import { COLUMNS, show, unitOf, valueOf } from "../../lib/explorer.ts";
-const first = demo.structures.find((s) => s.name === "zn4o_bdc")!;
+import { COLUMNS, FIRST, GEOMETRY_WORDS, START, caption, show, unitOf, valueOf } from "../../lib/explorer.ts";
+import config from "../../../site.config.json";
+const first = demo.structures.find((s) => s.name === FIRST)!;
+const all = demo.structures.length;
+const selected = demo.structures.filter((s) => s.selected).length;
+const opening = demo.recipes.find((r) => r.file.startsWith("02"))!;
 const keys = ["formula", "n_atoms", "density", "qc_dimensionality", "qc_pass", "qc_reasons", "lcd", "pld", "accessible_surface_m2_g", "accessible_volume_fraction", "xtb_gap_closed_shell", "xtb_reliability", "relax_converged", "relax_volume_change", "relax_pass", "descriptor_structure"];
 const tools = Object.entries(demo.versions).filter(([, v]) => v);
 ---
@@ -14,13 +18,15 @@ const tools = Object.entries(demo.versions).filter(([, v]) => v);
     here leaves your browser.
   </p>
 
+  <p id="notice" class="note" role="status" hidden></p>
+  <p id="announce" class="visually-hidden" role="status"></p>
   <div class="explorer" id="explorer">
     <section aria-labelledby="table-title">
       <h2 id="table-title" class="visually-hidden">Table</h2>
       <form class="controls" id="controls" hidden>
         <fieldset class="segments">
           <legend>Show</legend>
-          <label><input type="radio" name="view" value="all" checked /><span>All 4</span></label>
+          <label><input type="radio" name="view" value="all" checked /><span>All {all}</span></label>
           <label><input type="radio" name="view" value="selected" /><span>Selected</span></label>
           <label><input type="radio" name="view" value="excluded" /><span>Excluded</span></label>
         </fieldset>
@@ -34,7 +40,7 @@ const tools = Object.entries(demo.versions).filter(([, v]) => v);
       </form>
       <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
         <table class="audit" id="audit">
-          <caption id="caption">All 4 structures, numbers for the structure as given.</caption>
+          <caption id="caption">{caption(demo.structures, START)}</caption>
           <thead>
             <tr>
               <th scope="col">Structure</th>
@@ -60,42 +66,14 @@ const tools = Object.entries(demo.versions).filter(([, v]) => v);
           </tbody>
         </table>
       </div>
-      <p id="empty" hidden role="status">No structure matches. <button class="button quiet small" type="button" id="clear-empty">Reset the filters</button></p>
-      <div class="actions">
-        <button class="button quiet small" type="button" id="csv" hidden>Download these 4 rows (CSV)</button>
-        <a class="button quiet small" href="/demo/bundle.zip" download>Exported bundle, 3 selected (ZIP)</a>
-        <a class="button quiet small" href="/demo/table.csv" download>Full table, 4 rows (CSV)</a>
-        <a class="button quiet small" href="/demo/screen_cifs.py" download>Script</a>
-      </div>
-      <details>
-        <summary>What the columns mean, and where the numbers come from</summary>
-        <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
-          <table>
-            <thead><tr><th scope="col">Column</th><th scope="col">Unit</th><th scope="col">Meaning</th></tr></thead>
-            <tbody>
-              {keys.map((k) => <tr><td><code>{k}</code></td><td>{unitOf(demo.columns[k]?.unit) || "none"}</td><td>{demo.columns[k]?.description}</td></tr>)}
-            </tbody>
-          </table>
-        </div>
-        <p>
-          Pores: Zeo++ through pyzeo, probe radius {demo.settings.probe_radius} Å. Electronic levels: {demo.settings.xtb_method} with
-          tblite, at the Gamma point. Relaxation: {demo.settings.relax_backend}, until the largest force is below {demo.settings.relax_fmax} eV/Å.
-          Versions: {tools.map(([k, v]) => `${k} ${v}`).join(", ")}.
-        </p>
-        <p>
-          In 3D: the atoms of the CIF file, in one cell or eight, and the neighbouring atoms that complete the molecules cut by its
-          faces. A line between two atoms means that they are closer than {demo.settings.bond_factor} times the sum of their covalent radii, the rule of
-          the structural checks. A CIF file holds no bonds.
-        </p>
-        <p>The xTB gap is a proxy from a semi-empirical method. It is neither a measured band gap nor a conductivity. <a href="/docs/electronic-descriptors/">What it can tell</a>.</p>
-      </details>
+      <p id="empty" hidden>No structure matches. <button class="button quiet small" type="button" id="clear-empty">Reset the filters</button></p>
     </section>
 
     <section class="panel" aria-labelledby="name">
       <div class="stage" id="stage">
         <img id="still" src={`/demo/png/${first.name}.png`} alt={`Still picture of ${first.name}`} width="960" height="720" />
         <div id="viewer" hidden></div>
-        <p class="stage-message" id="message" role="status"></p>
+        <p class="stage-message" id="message"></p>
       </div>
       <div class="tools" id="tools" hidden>
         <button class="button quiet small" type="button" data-do="in" aria-label="Zoom in">+</button>
@@ -111,6 +89,50 @@ const tools = Object.entries(demo.versions).filter(([, v]) => v);
           {demo.structures.map((s) => <> <a href={`/demo/cif/${s.geometries.as_given.file}`} download>{s.geometries.as_given.file}</a></>)}
         </p>
       </div>
+    </section>
+
+    <section class="below" aria-labelledby="downloads">
+      <h2 class="small-head" id="downloads">Downloads</h2>
+      <p>These follow the table: the rows you see, in their order, and the geometry you chose.</p>
+      <div class="actions">
+        <button class="button quiet small" type="button" id="csv" hidden>CSV of the {all} visible rows, {GEOMETRY_WORDS.as_given}</button>
+        <a class="button quiet small" id="recipe" href={`/recipes/${opening.file}`} download>Recipe for these numbers: {opening.file}</a>
+        <a class="button quiet small" id="recipe-zip" href={`/demo/${opening.zip}`} download>What that recipe wrote, all {opening.structures} structures, {GEOMETRY_WORDS.as_given} (ZIP)</a>
+      </div>
+      <details>
+        <summary>All files. These stay the same whatever you filter</summary>
+        <ul>
+          <li><a href="/demo/table.csv" download>All {all} structures, {GEOMETRY_WORDS.as_given}</a> and <a href="/demo/table_relaxed.csv" download>all {all} structures, {GEOMETRY_WORDS.relaxed}</a> (CSV). <a href="/demo/columns.csv" download>Columns and units</a> (CSV).</li>
+          {demo.recipes.map((r) => (
+            <li><a href={`/recipes/${r.file}`} download>{r.file}</a>: {r.title.toLowerCase().replace("chgnet", "CHGNet").replace("xtb", "xTB")}. It reproduces {r.reproduces} <a href={`/demo/${r.zip}`} download>What it wrote (ZIP)</a>: all {r.structures} rows, the excluded one with its reason, and the bundle of the {r.selected} selected.</li>
+          ))}
+          <li><a href="/demo/bundle.zip" download>Basic QC bundle, {selected} selected structures (ZIP)</a> and the <a href="/demo/screen_cifs.py" download>short script</a> that wrote it. It holds no pores and no xTB levels.</li>
+          <li><a href="/demo/manifest.json" download>Checksums of all these files</a>, with the commit, the versions and the settings (JSON).</li>
+        </ul>
+        <p>The files come from runs of mofsift at commit <a href={`${config.repository}/commit/${demo.source.commit}`}><code>{demo.source.commit.slice(0, 7)}</code></a> on {demo.source.made_on} ({demo.source.system}, Python {demo.source.python}). <a href="/examples/#recipes">How to run a recipe</a>.</p>
+      </details>
+      <details>
+        <summary>What the columns mean, and where the numbers come from</summary>
+        <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+          <table>
+            <thead><tr><th scope="col">Column</th><th scope="col">Unit</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              {keys.map((k) => <tr><td><code>{k}</code></td><td>{unitOf(demo.columns[k]?.unit) || "none"}</td><td>{demo.columns[k]?.description}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Pores: Zeo++ through pyzeo, probe radius {demo.settings.probe_radius} Å. Electronic levels: {demo.settings.xtb_method} with
+          tblite, at the Gamma point. Relaxation: {demo.settings.relax_model}, atoms and cell, until the largest force is below {demo.settings.relax_fmax} eV/Å.
+          Versions: {tools.map(([k, v]) => `${k} ${v}`).join(", ")}.
+        </p>
+        <p>
+          In 3D: the atoms of the CIF file, in one cell or eight, and the neighbouring atoms that complete the molecules cut by its
+          faces. A line between two atoms means that they are closer than {demo.settings.bond_factor} times the sum of their covalent radii, the rule of
+          the structural checks. A CIF file holds no bonds.
+        </p>
+        <p>The xTB gap is a proxy from a semi-empirical method. It is neither a measured band gap nor a conductivity. <a href="/docs/electronic-descriptors/">What it can tell</a>.</p>
+      </details>
     </section>
   </div>
   <p class="prose">{demo.origin}. They are not crystal structures from an experiment.</p>

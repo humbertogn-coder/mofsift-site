@@ -3,7 +3,7 @@ title: "The command line"
 group: "Use mofsift"
 order: 2
 source: docs/cli.md
-onGithub: false
+onGithub: true
 ---
 
 <!-- Copied from docs/cli.md of mofsift by scripts/sync-docs.ts. Change it there. -->

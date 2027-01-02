@@ -1,8 +1,8 @@
 {
-  "commit": "f71bc8f66e6b6f488c9c8e044007b09cb9405ed7",
+  "commit": "8c1296803af7d3aa655d8bca5803a88cd7236c12",
   "version": "0.1.0.dev0",
-  "commitDate": "2026-12-27",
-  "copiedOn": "2026-12-28",
+  "commitDate": "2026-12-29",
+  "copiedOn": "2026-12-31",
   "origin": "https://github.com/humbertogn-coder/mofsift",
   "pages": [
     {
@@ -18,7 +18,7 @@
     {
       "slug": "cli",
       "source": "docs/cli.md",
-      "onGithub": false
+      "onGithub": true
     },
     {
       "slug": "tutorial",
@@ -68,7 +68,7 @@
     {
       "slug": "validation",
       "source": "docs/validation.md",
-      "onGithub": false
+      "onGithub": true
     },
     {
       "slug": "limitations",

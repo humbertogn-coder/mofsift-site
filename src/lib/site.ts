@@ -14,8 +14,12 @@ export interface SiteConfig {
   state: string;
   repository: string;
   developmentVersion: string;
+  /** The commit of every install command, recipe and citation: public, and its test run on GitHub was green. */
   verifiedCommit: string;
+  /** The day of that test run. */
   verifiedOn: string;
+  /** Commits that the site may name for another reason, and the reason. First seven digits. */
+  otherCommits: Record<string, string>;
   release: Release;
   title: string;
   /** The authors have read the page /benchmarks/ and agree with it. Until then it says so and is not indexed. */
@@ -53,6 +57,27 @@ export function problems(config: SiteConfig): string[] {
   if (r.pypiUrl && !r.pypiUrl.startsWith("https://pypi.org/project/mofsift")) found.push("release.pypiUrl is not the page of mofsift on PyPI");
   if (config.siteUrl && !/^https:\/\/[^/]+$/.test(config.siteUrl)) found.push("siteUrl must look like https://host, without a final slash");
   return found;
+}
+
+/**
+ * What the site holds that was made from another commit than the one it tells people to install. `made` maps a part of the
+ * site to the commit it says it comes from.
+ */
+export function mixedCommits(config: SiteConfig, made: Record<string, string>): string[] {
+  return Object.entries(made)
+    .filter(([, commit]) => commit !== config.verifiedCommit)
+    .map(([part, commit]) => `${part} is from ${String(commit).slice(0, 7)}, and the site installs ${config.verifiedCommit.slice(0, 7)}: make it again from that commit`);
+}
+
+/** Commits in a text that are neither the one to install nor explained in `otherCommits`. */
+export function strayCommits(config: SiteConfig, text: string): string[] {
+  const named = [...text.matchAll(/\b[0-9a-f]{40}\b|(?<=`)[0-9a-f]{7}(?=`)|(?<=\/commit\/)[0-9a-f]{7,40}|(?<=\bcommit )[0-9a-f]{7,40}\b/g)].map((m) => m[0]);
+  return [...new Set(named)].filter((c) => !config.verifiedCommit.startsWith(c) && !(c.slice(0, 7) in config.otherCommits));
+}
+
+/** Pages that search engines may not see even when the address of the site is known. */
+export function drafts(config: SiteConfig): string[] {
+  return config.benchmarksReviewed ? [] : ["/benchmarks/"];
 }
 
 /** Whether this is a build of another branch than main, on Cloudflare Workers or Pages. */

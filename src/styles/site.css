@@ -17,6 +17,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; } /* also where a rule sets display */
 html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
 img, svg, canvas { max-width: 100%; }
@@ -88,6 +89,10 @@ figcaption { font-size: 0.92rem; color: var(--ink-2); padding: 0.7rem 1rem; bord
 .pair { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
 .pair > * { min-width: 0; }
 .pair { align-items: start; }
+.ways { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ways li { border-top: 2px solid var(--accent); padding-top: 0.8rem; }
+.ways h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.ways p { font-size: 0.97rem; color: var(--ink-2); }
 .stages { list-style: none; counter-reset: stage; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 2px solid var(--accent); }
 .stages li { counter-increment: stage; padding: 0.9rem 1rem 0.5rem 0; position: relative; }
 .stages li::before { content: ""; position: absolute; top: -0.42rem; left: 0; width: 0.72rem; height: 0.72rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
@@ -117,7 +122,11 @@ figcaption { font-size: 0.92rem; color: var(--ink-2); padding: 0.7rem 1rem; bord
 .index-list ul { margin: 0; padding: 0; list-style: none; }
 .index-list li { padding: 0.2rem 0; }
 
-.explorer { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+.small-head { font-size: 1.15rem; margin: 1.6em 0 0.3em; }
+.explorer { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; margin-bottom: 1.5rem; }
+.explorer .panel { grid-column: 2; grid-row: 1 / span 2; }
+.explorer .below { grid-column: 1; }
+.below .small-head { margin-top: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: end; margin-bottom: 1rem; }
 .controls input[type="search"] { font: inherit; padding: 0.4rem 0.6rem; border: 1px solid #8a9ca1; border-radius: 5px; width: 13rem; background: var(--surface); }
 .controls label.field { display: grid; gap: 0.2rem; font-size: 0.95rem; }
@@ -138,8 +147,8 @@ figcaption { font-size: 0.92rem; color: var(--ink-2); padding: 0.7rem 1rem; bord
 .audit td.num { text-align: right; white-space: nowrap; }
 .audit th.num { text-align: right; }
 .audit th.num button { text-align: right; }
-.audit td.none { color: var(--ink-2); font-style: italic; white-space: normal; min-width: 5.5rem; }
-.audit th, .audit td { padding-inline: 0.6rem; }
+.audit td.none { color: var(--ink-2); font-style: italic; white-space: normal; }
+.audit th, .audit td { padding-inline: 0.5rem; }
 .audit small { line-height: 1.35; display: inline-block; }
 .audit tr[aria-selected="true"] { background: var(--accent-soft); }
 .audit .pick { font: inherit; font-weight: 600; text-align: left; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }
@@ -148,8 +157,11 @@ figcaption { font-size: 0.92rem; color: var(--ink-2); padding: 0.7rem 1rem; bord
 .status.no { color: var(--warn); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .panel-body { padding: 1rem 1.1rem 1.2rem; }
+.panel .segments { margin-bottom: 0.8rem; }
 .panel h2 { margin: 0 0 0.2rem; font-size: 1.2rem; overflow-wrap: anywhere; }
 .stage { position: relative; height: 24rem; background: #fff; border-bottom: 1px solid var(--line); }
+.stage.nothing { height: 7rem; background: var(--paper); }
+.stage.nothing .stage-message { background: none; }
 .stage > div { position: absolute; inset: 0; }
 .stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .stage-message { position: absolute; left: 0.8rem; bottom: 0.6rem; right: 0.8rem; margin: 0; font-size: 0.92rem; background: rgb(255 255 255 / 0.92); }
@@ -160,6 +172,7 @@ figcaption { font-size: 0.92rem; color: var(--ink-2); padding: 0.7rem 1rem; bord
 .facts dt { color: var(--ink-2); }
 .facts dd { margin: 0; font-variant-numeric: tabular-nums; }
 .facts dd small { display: block; color: var(--ink-2); font-size: 0.88rem; }
+details { margin-bottom: 0.4rem; }
 details > summary { cursor: pointer; }
 
 .bars { margin: 0 0 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.2rem; }
@@ -168,6 +181,9 @@ details > summary { cursor: pointer; }
 
 @media (max-width: 60rem) {
   .hero, .docs, .explorer { grid-template-columns: minmax(0, 1fr); }
+  .explorer { grid-template-rows: none; }
+  .explorer .panel, .explorer .below { grid-column: 1; grid-row: auto; }
+  .ways { grid-template-columns: minmax(0, 1fr); }
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; gap: 0 1.5rem; }
   .stages li { border-top: 2px solid var(--accent); margin-top: 0.8rem; }
   .docs-nav { position: static; max-height: none; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 0.3rem 1rem; }

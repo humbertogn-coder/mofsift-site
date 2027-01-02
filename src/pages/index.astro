@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Code from "../components/Code.astro";
 import Install from "../components/Install.astro";
+import Ways from "../components/Ways.astro";
 import { demo } from "../lib/demo.ts";
 import { show } from "../lib/explorer.ts";
 import picture from "../assets/zn4o_bdc.png";
@@ -43,6 +44,9 @@ const stages = [
     </figure>
   </section>
 
+  <h2 id="ways">Where to begin</h2>
+  <Ways />
+
   <h2 id="example">Four structures, one damaged on purpose</h2>
   <div class="pair">
     <Code code={demo.script} lang="python" name="The script" />
@@ -60,10 +64,8 @@ const stages = [
     ))}
   </ol>
 
-  <h2 id="ways">Where to begin</h2>
+  <h2 id="more">Also</h2>
   <dl class="facts prose">
-    <dt><a href="/start/#own">Your own CIF files</a></dt>
-    <dd>One call checks a folder and says what is wrong with each file. Works with the plain install, on any system.</dd>
     <dt><a href="/docs/python/#from-building-blocks">Building blocks</a></dt>
     <dd>Choose a net, a node and linkers, also as SMILES. PORMAKE assembles them and mofsift checks the result.</dd>
     <dt><a href="/docs/dft/">DFT calculations elsewhere</a></dt>

@@ -3,19 +3,93 @@ import { readFileSync } from "node:fs";
 import Base from "../../layouts/Base.astro";
 import Code from "../../components/Code.astro";
 import { demo } from "../../lib/demo.ts";
-import { show } from "../../lib/explorer.ts";
+import { porePass, show, valueOf } from "../../lib/explorer.ts";
 import config from "../../../site.config.json";
 import { install, type SiteConfig } from "../../lib/site.ts";
 const file = (name: string) => readFileSync(`public/recipes/${name}`, "utf8");
 const extras = install(config as SiteConfig).extras;
+const LEAST = 9.8; // angstrom; for the exercise only
+const given = porePass(demo.structures, "as_given", LEAST);
+const after = porePass(demo.structures, "relaxed", LEAST);
+const changed = demo.structures.filter((s) => given.includes(s) !== after.includes(s));
+const kept = demo.structures.filter((s) => given.includes(s) && after.includes(s));
+const pld = (s: (typeof demo.structures)[number], g: "as_given" | "relaxed") => Number(valueOf(s, "pld", g));
 const first = demo.structures.find((s) => s.name === "zn4o_bdc")!;
 ---
 <Base title="Examples" description="Recipes for mofsift that were run as they are written: checks, pores and xTB, relaxation, building blocks and the command line.">
   <h1>Examples</h1>
   <p class="prose">
-    Each recipe is a file that was run as it stands with mofsift {demo.versions.mofsift} on Linux. Download it, or copy it. All
-    of them use the four example structures that ship with mofsift; put your own folder in their place.
+    Each recipe is a file that was run as it stands with mofsift {demo.versions.mofsift} on Linux. Download it, or copy it. The
+    longer ones reproduce the <a href="/explorer/">explorer</a>; the short ones further down are made to be changed: put your
+    own folder in place of the examples.
   </p>
+
+  <h2 id="recipes">Reproduce the numbers of the explorer</h2>
+  <p class="prose">
+    Three files, each complete: how to install, which commit, and what it writes. Each makes one new folder with all four
+    structures, the excluded one with its reason, and the bundle of the three selected. None writes into a folder that exists.
+  </p>
+  <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+    <table>
+      <thead><tr><th scope="col">Recipe</th><th scope="col">What it gives</th><th scope="col">Needs</th><th scope="col">Takes</th><th scope="col">Our run</th></tr></thead>
+      <tbody>
+        {demo.recipes.map((r) => (
+          <tr>
+            <td><a href={`/recipes/${r.file}`} download>{r.file}</a></td>
+            <td>{r.title}</td>
+            <td>{r.needs}</td>
+            <td>{r.time}</td>
+            <td><a href={`/demo/${r.zip}`} download>{r.zip}</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <details class="prose">
+    <summary>{demo.recipes[1].file}, in full</summary>
+    <Code code={file(demo.recipes[1].file)} lang="python" />
+  </details>
+  <p class="prose">
+    We ran the three files at commit <code>{demo.source.commit.slice(0, 7)}</code> on {demo.source.made_on} and made the explorer from
+    what they wrote. With other versions of the programs or on another machine the last digits can differ, after a relaxation
+    more than before.
+  </p>
+
+  <h2 id="decision">When a relaxation changes the choice</h2>
+  <div class="prose">
+    <p>
+      Suppose you want channels at least {LEAST} Å wide at their narrowest point, the pore limit or PLD. The number serves this exercise; in
+      a project it follows from the molecule and the question.
+    </p>
+    <Code code={`filters=["qc_pass == True", "pld >= ${LEAST}"]`} lang="python" />
+  </div>
+  <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+    <table id="pore-table">
+      <thead><tr><th scope="col">Structure</th><th scope="col">PLD as given, Å</th><th scope="col">Passes</th><th scope="col">PLD after CHGNet, Å</th><th scope="col">Passes</th></tr></thead>
+      <tbody>
+        {demo.structures.map((s) => (
+          <tr>
+            <td><code>{s.name}</code></td>
+            <td>{show(valueOf(s, "pld", "as_given"), 2)}</td>
+            <td>{given.includes(s) ? "yes" : s.selected ? "no" : "no: failed the checks"}</td>
+            <td>{show(valueOf(s, "pld", "relaxed"), 2)}</td>
+            <td>{after.includes(s) ? "yes" : s.selected ? "no" : "no: failed the checks"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>
+      {kept.map((s) => <code>{s.name}</code>)} passes either way. {changed.map((s) => <Fragment><code>{s.name}</code> changes sides for {Math.abs(pld(s, "as_given") - pld(s, "relaxed")).toFixed(2)} Å</Fragment>)}:
+      whether it is on your list depends on the geometry, so look closer before you drop it or trust it.
+    </p>
+    <p>
+      The relaxation uses the published CHGNet model; you train nothing. A wide channel is not yet uptake or selectivity, a
+      relaxation that converges is not stability, and the xTB gap is not a conductivity. mofsift runs no DFT: that is a separate
+      calculation on the few structures you keep. <a href="/docs/limitations/">What the numbers do not tell</a>.
+    </p>
+  </div>
 
   <h2 id="check">Check a folder of CIF files</h2>
   <p class="prose">Needs the plain install. Works on Linux, macOS and Windows. <a href="/recipes/check_folder.py" download>check_folder.py</a></p>
@@ -42,7 +116,14 @@ const first = demo.structures.find((s) => s.name === "zn4o_bdc")!;
   </p>
 
   <h2 id="blocks">Structures from building blocks</h2>
-  <p class="prose">Needs the extra <code>generate</code> (PORMAKE). Run on Linux only so far. <a href="/recipes/from_blocks.py" download>from_blocks.py</a></p>
+  <p class="prose">
+    Needs the extra <code>generate</code>, which brings PORMAKE. Run on Linux only so far. <a href="/recipes/from_blocks.py" download>from_blocks.py</a>
+  </p>
+  <Code code={'python -m pip install ".[generate]" "pormake<1"'} lang="bash" />
+  <p class="prose">
+    Keep the second part. PORMAKE 1.0, of December 31, 2026, builds larger cells, and this commit of mofsift then rejects them because
+    the formula is not that of one set of blocks.
+  </p>
   <Code code={file("from_blocks.py")} lang="python" />
   <p class="prose">
     <code>pcu</code> is a net with six-connected vertices, <code>N16</code> the Zn<sub>4</sub>O node and <code>E14</code> the BDC

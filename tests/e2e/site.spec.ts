@@ -98,7 +98,6 @@ test("the explorer shows the values of the run, structure by structure", async (
     if (s.reason) {
       await expect(facts).toContainText(s.reason);
       await expect(facts).toContainText("not calculated");
-      await expect(page.locator('input[name="shape"][value="relaxed"]')).toBeDisabled();
     } else {
       await expect(facts).toContainText(`${show(valueOf(s, "lcd", "as_given"), 2)} Å`);
       await page.locator("#details .segments label").nth(1).click();
@@ -123,7 +122,7 @@ test("filter, sort, reset, and the download holds the rows on the screen", async
   const waiting = page.waitForEvent("download");
   await page.locator("#csv").click();
   const text = readFileSync((await (await waiting).path())!, "utf8");
-  expect(text).toBe(csv(rows(demo.structures, { ...START, view: "excluded" }), "as_given"));
+  expect(text).toBe(csv(rows(demo.structures, { ...START, view: "excluded" }), "as_given", demo.columns));
   await page.locator("#filter").fill("copper");
   await expect(page.locator("#empty")).toBeVisible();
   await page.locator("#clear-empty").click();

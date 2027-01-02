@@ -3,7 +3,7 @@ title: "What is validated, and against what"
 group: "Judge the numbers"
 order: 12
 source: docs/validation.md
-onGithub: false
+onGithub: true
 ---
 
 <!-- Copied from docs/validation.md of mofsift by scripts/sync-docs.ts. Change it there. -->
